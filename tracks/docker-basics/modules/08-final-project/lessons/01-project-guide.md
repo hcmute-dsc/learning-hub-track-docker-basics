@@ -112,7 +112,7 @@ Mentor chấm theo **rubric** (*bảng tiêu chí chấm*) trong bài tập "D�
 
 Repo bạn vừa làm có đúng hình dạng của một dịch vụ thật: code, Dockerfile, `compose.yaml`, `.env.example`, README, image có phiên bản trên registry. Khi đi phỏng vấn thực tập, một repo như vậy, chạy được bằng một lệnh, nói về bạn nhiều hơn một dòng "biết Docker" trong CV.
 
-> **Học tiếp ở track Docker nâng cao:** nâng cấp chính dự án này với Compose Watch, image an toàn hơn và image nhiều nền tảng.
+> **Học tiếp ở track [Docker nâng cao](https://learn.hcmute-dsc.io.vn/tracks/docker-intermediate):** nâng cấp chính dự án này với Compose Watch, image an toàn hơn và image nhiều nền tảng.
 
 ## 6. Khi bị lỗi
 

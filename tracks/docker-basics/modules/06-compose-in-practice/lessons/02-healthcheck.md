@@ -138,7 +138,7 @@ docker inspect --format "{{json .State.Health}}" my-site-db-1
 
 Máy chủ thật dùng đúng ý tưởng này: chỉ gửi người dùng tới container đã healthy, và tự thay container `unhealthy`. Trong CI, `docker compose up --wait` là cách phổ biến để "dựng cả hệ thống, chắc chắn nó chạy, rồi mới chạy test".
 
-> **Học tiếp ở track Docker nâng cao:** chỉnh `interval`, `timeout`, `retries`, `start_period` và đọc lịch sử Health.
+> **Học tiếp ở track [Docker nâng cao](https://learn.hcmute-dsc.io.vn/tracks/docker-intermediate):** chỉnh `interval`, `timeout`, `retries`, `start_period` và đọc lịch sử Health.
 
 ## 7. Khi bị lỗi
 
