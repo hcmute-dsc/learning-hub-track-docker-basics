@@ -2,7 +2,7 @@
 uid: 9abb432b-faeb-46e8-8055-c7c3069cc6a9
 slug: review-workflow
 title: "Nộp qua pull request và review bài của bạn khác"
-estimatedMinutes: 30
+estimatedMinutes: 8
 objectives:
   - "Nộp dự án bằng pull request, như khi làm nhóm"
   - "Review repo Docker của một bạn khác theo một danh sách kiểm tra"
@@ -19,14 +19,14 @@ terms: [pull request, code review]
 
 ## 1. Pull request trong 5 dòng
 
-**Pull request** (PR, *yêu cầu gộp thay đổi*) là đề nghị gộp các commit từ một nhánh vào nhánh khác trên GitHub. Nó tạo ra một trang để người khác đọc thay đổi, chạy thử, và bình luận từng dòng. Bạn đã gặp PR ở track Git & GitHub; ở đây chỉ cần hai lệnh Git (cộng các lệnh `git add`, `git commit` quen thuộc ở giữa):
+**Pull request** (PR, *yêu cầu gộp thay đổi*) là đề nghị gộp các commit từ một nhánh vào nhánh khác trên GitHub, có một trang để người khác đọc thay đổi và bình luận từng dòng. Bạn đã gặp PR ở track Git & GitHub; ở đây chỉ cần hai lệnh Git (cộng `git add`, `git commit` quen thuộc ở giữa):
 
 ```bash
 git switch -c final-project
 git push -u origin final-project
 ```
 
-**Đọc hiểu:** `git switch -c final-project` tạo và chuyển sang nhánh mới tên `final-project` (`-c` = *create*). Commit các thay đổi của dự án cuối trên nhánh này. `git push -u origin final-project` đẩy nhánh lên GitHub (`-u` nhớ liên kết nhánh, lần sau chỉ cần `git push`). Trên trang repo, GitHub hiện nút **Compare & pull request**: bấm, viết mô tả, tạo PR vào `main` của **chính repo bạn**.
+**Đọc hiểu:** `git switch -c final-project` tạo và chuyển sang nhánh mới (`-c` = *create*); commit dự án cuối trên nhánh này. `git push -u origin final-project` đẩy nhánh lên GitHub (`-u` nhớ liên kết, lần sau chỉ cần `git push`). Trên trang repo, bấm **Compare & pull request**, viết mô tả, tạo PR vào `main` của **chính repo bạn**.
 
 ```mermaid
 flowchart LR
@@ -53,8 +53,8 @@ Làm theo thứ tự này, đúng như mentor làm:
    - [ ] Image có tag cụ thể không?
    - [ ] Database có volume, không có `ports`?
    - [ ] Có healthcheck và `condition: service_healthy`?
-   - [ ] Image tự build có `USER` không phải root, có `.dockerignore`?
-4. **Kiểm tra lịch sử:** `git log --all --oneline -- .env` không in gì.
+   - [ ] Có `.dockerignore` với `.git` và `.env`?
+4. **Kiểm tra lịch sử và GHCR:** `git log --all --oneline -- .env` không in gì; `docker pull` image trong README được mà không cần đăng nhập.
 5. **Dọn:** `docker compose down -v`.
 
 ## 3. Viết nhận xét thế nào
@@ -64,10 +64,10 @@ Nhận xét tốt thì **cụ thể, có lý do, và tử tế**. Người nhậ
 | Chưa tốt | Tốt |
 | --- | --- |
 | "README khó hiểu." | "Ở mục Chạy trên máy, thiếu bước `cp .env.example .env`; mình chạy `up` thì gặp `env file not found`." |
-| "Sai healthcheck." | "Healthcheck của `hello` gọi `localhost:8081`, nhưng bên trong container app nghe 8080, nên service mãi `unhealthy`." |
+| "Sai healthcheck." | "Healthcheck của `web` gọi `localhost:8080`, nhưng bên trong container nginx nghe cổng 80, nên service mãi `unhealthy`." |
 | "Ổn." | "Chạy được ngay trên bản clone, sơ đồ trong README giúp mình hiểu hệ thống rất nhanh. Một gợi ý: …" |
 
-Luôn có **ít nhất một điểm làm tốt** và **một gợi ý cụ thể**. Góp ý về **bài**, không về **người**. Thấy mật khẩu thật bị lộ trong repo của bạn khác: **nhắn riêng** họ (và mentor), đừng chỉ ra trong bình luận công khai.
+Luôn có **ít nhất một điểm làm tốt** và **một gợi ý cụ thể**. Góp ý về **bài**, không về **người**. Thấy mật khẩu thật bị lộ: **nhắn riêng** bạn đó (và mentor), đừng chỉ ra trong bình luận công khai.
 
 ## 4. Nhận góp ý
 
@@ -77,15 +77,14 @@ Luôn có **ít nhất một điểm làm tốt** và **một gợi ý cụ th�
 
 ## 5. Ngoài thực tế
 
-Ở công ty, mỗi PR thường cần ít nhất một người review đồng ý mới được merge, và hệ thống CI tự chạy kiểm tra trước. Người review giỏi không chỉ tìm lỗi mà còn **chạy thử**, vì "đọc thấy đúng" khác "chạy thấy đúng". Kỹ năng review, viết nhận xét rõ ràng và nhận góp ý không tự ái, quan trọng ngang kỹ năng viết code.
+Ở công ty, mỗi PR thường cần ít nhất một người review đồng ý và CI chạy xanh mới được merge. Người review giỏi còn **chạy thử**, vì "đọc thấy đúng" khác "chạy thấy đúng". Viết nhận xét rõ ràng và nhận góp ý không tự ái quan trọng ngang viết code.
 
 ## 6. Khi bị lỗi
 
 | Lỗi | Vì sao | Cách sửa |
 | --- | --- | --- |
 | Không thấy nút **Compare & pull request** | Chưa push nhánh, hoặc đã quá lâu | Tab **Pull requests** → **New pull request**, chọn nhánh `final-project` |
-| PR hiện quá nhiều file lạ | Commit nhầm thư mục `node_modules/` hay file tạm | Thêm vào `.gitignore`, `git rm -r --cached <thư-mục>`, commit |
-| Bài của bạn được review chạy không được, máy bạn thì chạy | Thiếu file trong Git, hoặc phụ thuộc thứ chỉ có trên máy bạn | Tự kiểm tra trên bản clone mới (bài trước, mục 5) |
+| Bài của bạn được review chạy không được, máy bạn thì chạy | Thiếu file trong Git, hoặc phụ thuộc thứ chỉ có trên máy bạn | Tự kiểm tra trên bản clone mới (bài trước, mục 3) |
 | Lỗi khác, hoặc chưa hiểu vì sao | | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
 
 ## Tóm tắt

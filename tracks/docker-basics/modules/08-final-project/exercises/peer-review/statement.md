@@ -21,7 +21,7 @@ Viết nhận xét trực tiếp trên pull request của bạn mình (tab **Fil
 <details>
 <summary>Gợi ý nếu bị lỗi</summary>
 
-- Cổng trùng với stack của chính bạn đang chạy: `docker compose down` stack của bạn trước, hoặc đặt `WEB_PORT` khác trong `.env`.
+- Cổng trùng với stack của chính bạn đang chạy: `docker compose down` stack của bạn trước.
 - Máy chậm khi chạy hai stack: chỉ chạy một stack mỗi lúc.
 - Không chắc góp ý của mình đúng: hỏi mentor trước khi gửi, công khai hay riêng đều được.
 

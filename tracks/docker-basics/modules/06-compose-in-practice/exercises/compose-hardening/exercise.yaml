@@ -4,7 +4,7 @@ title: "Stack Compose chạy được trên máy người khác"
 type: project
 difficulty: medium
 lesson: compose-debugging
-estimatedMinutes: 120
+estimatedMinutes: 30
 requiresReview: true
 prerequisites:
   - docker-basics/dockerfile/dockerize-site
@@ -13,13 +13,9 @@ authors: [github:TienNHM]
 spec:
   deliverable: github_repo_or_pr
   rubric:
-    - criterion: "Clone mới, cp .env.example .env, docker compose up -d --wait: cả 3 service healthy; trang và Umami mở được"
+    - criterion: "Clone mới, làm theo README (cp .env.example .env, docker compose up -d --wait): cả 3 service healthy; trang và Umami mở được"
       weight: 3
-    - criterion: "Không có mật khẩu trong compose.yaml; .env nằm trong .gitignore và .dockerignore; .env chưa từng được commit"
+    - criterion: "Không có mật khẩu trong compose.yaml; .env nằm trong .gitignore và .dockerignore; .env chưa từng được commit; .env.example chỉ có giá trị giả"
       weight: 3
-    - criterion: "Có healthcheck cho cả 3 service; umami dùng depends_on với condition: service_healthy; db có named volume"
-      weight: 2
-    - criterion: "Image có tag cụ thể; cổng web đổi được bằng WEB_PORT mà không sửa compose.yaml"
-      weight: 1
-    - criterion: "README: các bước chạy (kể cả tạo .env), và mục Gỡ lỗi ghi lại một lỗi bạn đã gặp: triệu chứng, cách tìm, cách sửa"
+    - criterion: "Có healthcheck cho cả 3 service; umami dùng depends_on với condition: service_healthy"
       weight: 2

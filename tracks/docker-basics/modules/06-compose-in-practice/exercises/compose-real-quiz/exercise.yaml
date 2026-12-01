@@ -4,7 +4,7 @@ title: "Kiểm tra: .env, healthcheck, gỡ lỗi"
 type: quiz
 difficulty: medium
 lesson: compose-debugging
-estimatedMinutes: 15
+estimatedMinutes: 8
 authors: [github:TienNHM]
 spec:
   passScore: 0.75
@@ -19,11 +19,11 @@ spec:
       type: single
       prompt: "Trong `compose.yaml`, `${POSTGRES_PASSWORD}` lấy giá trị từ đâu?"
       options:
-        - "Từ biến môi trường đặt trong terminal nếu có (ưu tiên), nếu không thì từ file .env cạnh compose.yaml; Compose thay chữ trước khi chạy"
+        - "Từ file .env cạnh compose.yaml; Compose thay chữ trong file trước khi tạo container"
         - "Từ khóa env_file của service"
         - "Từ Dockerfile"
       answer: 0
-      explanation: "Thay `${...}` dùng biến của terminal trước, rồi tới file `.env` của project. `env_file` là cơ chế khác: đưa biến vào bên trong container."
+      explanation: "Thay `${...}` dùng file `.env` của project. `env_file` là cơ chế khác: đưa biến vào bên trong container."
     - id: q3
       type: single
       prompt: "`ports: - \"${WEB_PORT:-8080}:80\"` và file `.env` KHÔNG có dòng WEB_PORT. Trang mở ở cổng nào trên máy bạn?"
@@ -57,12 +57,6 @@ spec:
         - "Umami không đọc được file .env"
       answer: 0
       explanation: "Trả lại mật khẩu cũ, hoặc `docker compose down -v` nếu chấp nhận mất dữ liệu."
-    - id: q7
-      type: single
-      prompt: "Umami healthy, nhưng `curl localhost:3000` báo `Empty reply from server`. Nên kiểm tra gì trước?"
-      options: ["Mật khẩu trong .env", "Phần ports trong compose.yaml (cột PORTS)", "Image postgres"]
-      answer: 1
-      explanation: "Healthcheck chạy bên trong container nên vẫn xanh; lỗi ở đường chuyển tiếp cổng, ví dụ `3000:3001`."
     - id: q8
       type: short_text
       prompt: "Gõ lệnh in ra compose.yaml sau khi đã thay mọi biến ${...}, để kiểm tra biến môi trường."

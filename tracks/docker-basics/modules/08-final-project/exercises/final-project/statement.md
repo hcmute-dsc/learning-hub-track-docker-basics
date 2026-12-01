@@ -1,17 +1,17 @@
-Đóng gói một ứng dụng nhiều service bằng Docker Compose, đưa image của bạn lên GHCR, và nộp qua pull request. Làm theo bài "Hướng dẫn dự án cuối" (chọn hướng A hoặc B) và bài "Nộp qua pull request".
+Đánh bóng repo trang web + Umami + Postgres của chương 5–7 để người lạ clone về là chạy được, đưa image trang web lên GHCR, và nộp qua pull request. Làm theo bài "Hướng dẫn dự án cuối" và bài "Nộp qua pull request".
 
 ## Yêu cầu
 
 Đủ mọi dòng trong bảng ở mục 1 của bài "Hướng dẫn dự án cuối":
 
-- ít nhất 3 service trong `compose.yaml`, có một database;
-- ít nhất một image tự build: multi-stage nếu cần build, user không phải root, có `.dockerignore`;
-- database có named volume, không mở `ports`;
-- bí mật trong `.env` ngoài Git, có `.env.example`;
-- healthcheck cho mọi service, `depends_on` với `condition: service_healthy`;
-- mọi image có tag cụ thể;
-- image tự build có trên GHCR, tag semver, package public, có bản `linux/amd64` (dùng Mac chip Apple thì build multi-platform theo phần nâng cao ở chương 7, bài 2, mục 5);
-- README đủ 7 mục.
+- `compose.yaml` chạy 3 service `web`, `umami`, `db`; mọi image có tag cụ thể;
+- `db` có named volume, không mở `ports`;
+- bí mật trong `.env` ngoài Git, có `.env.example`; `.dockerignore` có `.git` và `.env`;
+- healthcheck cho `web`, `umami`, `db`; `umami` chờ `db` bằng `condition: service_healthy`;
+- image trang web có trên GHCR, tag semver, package public, chạy được trên máy Intel/AMD (dùng Mac chip Apple thì build với `--platform linux/amd64`, xem hộp Mac chip Apple ở bài "Phiên bản, digest và pull");
+- README đủ 5 mục.
+
+**Điểm cộng (không bắt buộc, không trừ điểm nếu thiếu):** thêm service `hello` từ ứng dụng `hello-go` của chương 3, Dockerfile multi-stage, chạy bằng user không phải root.
 
 ## Nộp bài
 
@@ -33,10 +33,9 @@ Mentor clone repo, làm đúng theo README, rồi chấm theo rubric 100 điểm
 
 | Tiêu chí | Điểm | Đạt khi |
 | --- | --- | --- |
-| Chạy được | 25 | Clone mới, tạo `.env` từ mẫu, `up -d --wait` là mọi service healthy |
-| Dockerfile | 20 | Multi-stage khi cần, user không phải root, `.dockerignore`, tag cụ thể |
-| Compose | 15 | Healthcheck, `service_healthy`, named volume, database không mở cổng |
-| Bí mật | 15 | Không có bí mật trong Git, lịch sử, hay image |
-| Registry | 10 | Image public trên GHCR, tag semver, có bản `linux/amd64`, pull được khi chưa đăng nhập |
-| README | 10 | Người lạ làm theo được, có sơ đồ và mục gỡ lỗi |
+| Chạy được | 30 | Clone mới, tạo `.env` từ mẫu, `up -d --wait` là cả ba service healthy |
+| Bí mật | 20 | Không có bí mật trong Git hay lịch sử Git |
+| Compose | 15 | Healthcheck, `service_healthy`, named volume, database không mở cổng, tag cụ thể |
+| Registry | 15 | Image public trên GHCR, tag semver, chạy được trên máy Intel/AMD khi chưa đăng nhập |
+| README | 15 | Người lạ làm theo được, có sơ đồ và mục gỡ lỗi |
 | Quy trình nhóm | 5 | Nộp bằng PR, có review của bạn khác, đã phản hồi |
