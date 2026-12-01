@@ -2,7 +2,7 @@
 uid: 03553b4e-7367-4bb8-b439-aae2ca124fdf
 slug: tags
 title: "Tag: đặt tên phiên bản cho image"
-estimatedMinutes: 25
+estimatedMinutes: 8
 objectives:
   - "Giải thích tag là nhãn trỏ vào một image, không phải một bản sao"
   - "Gắn tag phiên bản bằng docker build -t và docker tag"
@@ -60,10 +60,10 @@ Không ghi tag thì Docker tự hiểu là `latest` (*mới nhất*): `docker ru
 Nhiều người tưởng `latest` luôn là bản mới nhất. Thật ra `latest` **chỉ là một tag như mọi tag khác**:
 
 - Nó không tự cập nhật trên máy bạn. Bạn pull `nginx:latest` tháng trước thì máy bạn vẫn giữ bản tháng trước.
-- Trên registry, người làm image có thể dán nó sang bản khác bất cứ lúc nào, và chưa chắc là bản bạn nghĩ. Ví dụ với nginx: `latest` đi theo nhánh **mainline** (bản thử nghiệm tính năng mới, lúc viết bài là 1.31.x), còn `1.30` là nhánh **stable** (ổn định). Chạy `nginx` không tag là bạn đang dùng bản khác hẳn với `nginx:1.30-alpine` trong bài, và nó đổi theo mỗi bản mainline mới.
+- Trên registry, người làm image có thể dán nó sang bản khác bất cứ lúc nào. Ví dụ với nginx, `latest` đi theo nhánh thử nghiệm tính năng mới, khác hẳn nhánh ổn định `1.30` dùng trong bài.
 - Nhìn chữ `latest` không biết đang chạy phiên bản nào.
 
-Vì vậy, quy tắc của track: **luôn ghi tag cụ thể cho image nền**, như `nginx:1.30-alpine`, `postgres:18-alpine`. Hôm nay build được thì tháng sau build vẫn ra **gần như cùng kết quả**: người làm image vẫn có thể dời tag `1.30-alpine` sang một bản vá nhỏ (sửa lỗi bảo mật, ví dụ 1.30.0 thành 1.30.1), nhưng không nhảy sang phiên bản lớn. Muốn giống **tuyệt đối** thì ghim bằng *digest*, chương 7 bài 2 mục 3.
+Vì vậy, quy tắc của track: **luôn ghi tag cụ thể cho image nền**, như `nginx:1.30-alpine`, `postgres:18-alpine`. Tháng sau build vẫn ra gần như cùng kết quả: tag `1.30-alpine` chỉ có thể được dời sang một bản vá nhỏ (ví dụ 1.30.0 thành 1.30.1), không nhảy sang phiên bản lớn.
 
 ## 3. Quy ước tag hay gặp
 
@@ -87,28 +87,28 @@ docker image prune
 **Đọc hiểu:**
 
 - `docker image rm my-site:1.0.0`: gỡ **nhãn** `1.0.0`. Image chỉ thật sự bị xóa khi không còn nhãn nào và không còn container nào dùng nó.
-- `docker image prune` (*prune* = tỉa cành): xóa các **dangling image** (*image lơ lửng*), tức image cũ đã bị bóc hết nhãn sau nhiều lần build lại, hiện tên `<none>`. Docker hỏi `Are you sure you want to continue? [y/N]`, gõ `y`.
+- `docker image prune` (*prune* = tỉa cành): xóa các **dangling image** (*image lơ lửng*), tức image cũ đã bị bóc hết nhãn sau nhiều lần build lại, hiện tên `<none>`. Docker hỏi `[y/N]`, gõ `y`.
 
 ## 5. Sai lầm thường gặp
 
-| Sai lầm | Hậu quả | Đúng |
-| --- | --- | --- |
-| `FROM nginx` hay `FROM nginx:latest` | Tháng sau build ra image khác, có thể hỏng | `FROM nginx:1.30-alpine` |
-| Nghĩ `docker tag` tạo bản sao | Lo tốn ổ đĩa, hoặc tưởng sửa bản này không ảnh hưởng bản kia | Tag chỉ là tên trỏ vào image |
-| Ghi đè tag phiên bản `1.0.0` bằng code mới | Không ai biết `1.0.0` là bản nào nữa | Code mới thì tag mới `1.0.1` |
+| Sai lầm | Đúng |
+| --- | --- |
+| `FROM nginx` hay `FROM nginx:latest`: tháng sau build ra image khác | `FROM nginx:1.30-alpine` |
+| Nghĩ `docker tag` tạo bản sao | Tag chỉ là tên trỏ vào image |
+| Ghi đè tag `1.0.0` bằng code mới: không ai biết `1.0.0` là bản nào nữa | Code mới thì tag mới `1.0.1` |
 
 ## 6. Ngoài thực tế
 
-Ở công ty, mỗi lần phát hành thường tạo **một tag Git** (ví dụ `v1.2.0`) và **một tag image** cùng số. Khi bản mới bị lỗi, người trực chỉ cần chạy lại image tag cũ (`1.1.0`) là quay về bản trước trong vài giây (gọi là **rollback**). Nếu chỉ có `latest` thì không còn bản cũ nào để quay về. Chương 7 làm việc này với registry.
+Ở công ty, mỗi lần phát hành thường có **một tag Git** (ví dụ `v1.2.0`) và **một tag image** cùng số. Khi bản mới bị lỗi, người trực chạy lại image tag cũ (`1.1.0`) là quay về bản trước trong vài giây (gọi là **rollback**). Nếu chỉ có `latest` thì không còn bản cũ nào để quay về.
 
 ## 7. Khi bị lỗi
 
-| Lỗi | Vì sao | Cách sửa |
-| --- | --- | --- |
-| `invalid reference format` | Tên image có chữ hoa hoặc ký tự lạ | Tên image chỉ dùng chữ thường, số, `-`, `_`, `.` |
-| `image is being used by running container` khi xóa | Còn container dùng image | `docker rm -f` container đó trước |
-| `No such image` | Gõ sai tên hoặc tag | `docker image ls` xem tên đúng |
-| Lỗi khác, hoặc chưa hiểu vì sao | | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| Lỗi | Cách sửa |
+| --- | --- |
+| `invalid reference format` | Tên image chỉ dùng chữ thường, số, `-`, `_`, `.` |
+| `image is being used by running container` khi xóa | `docker rm -f` container đó trước |
+| `No such image` | Gõ sai tên hoặc tag; `docker image ls` xem tên đúng |
+| Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
 
 ## Tóm tắt
 

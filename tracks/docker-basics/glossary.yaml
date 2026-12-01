@@ -333,7 +333,7 @@
   example: docker volume inspect pgdata
 
 - term: bind mount
-  literal: gắn trói
+  literal: buộc vào (gắn thẳng một thư mục)
   meaning: Gắn thẳng một thư mục trên máy bạn vào container. Sửa file trên máy là container thấy ngay. Tiện khi đang phát triển.
   example: -v ./site:/usr/share/nginx/html
   see: [mount]
