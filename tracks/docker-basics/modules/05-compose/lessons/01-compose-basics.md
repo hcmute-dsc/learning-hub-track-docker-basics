@@ -123,7 +123,7 @@ docker compose up -d
 
 Bind mount chỉ dùng khi code trên máy: file nằm trên máy bạn, **không** nằm trong image. Trước khi đưa image lên registry (chương 7) vẫn phải build lại. Các bài sau bỏ dòng `volumes` này cho gọn; muốn thì thêm lại.
 
-> **Học tiếp:** Compose Watch (tự đồng bộ code vào container) ở track **Docker nâng cao**.
+> **Học tiếp:** Compose Watch (tự đồng bộ code vào container) ở track [Docker nâng cao](https://learn.hcmute-dsc.io.vn/tracks/docker-intermediate).
 
 ## 6. Sai lầm thường gặp
 

@@ -193,7 +193,7 @@ docker rm -f hello
 
 Gần như mọi Dockerfile của ứng dụng cần build ở công ty đều là multi-stage, ví dụ trang React: build bằng Node, image cuối chỉ là nginx chứa file đã build. Khi review Dockerfile, câu hỏi hay gặp là: "image cuối có chứa thứ gì chỉ cần lúc build không?".
 
-Học tiếp ở track Docker nâng cao: multi-stage cho app Vite/React, chọn image nền, quét lỗ hổng image.
+Học tiếp ở track [Docker nâng cao](https://learn.hcmute-dsc.io.vn/tracks/docker-intermediate): multi-stage cho app Vite/React, chọn image nền, quét lỗ hổng image.
 
 ## 9. Khi bị lỗi
 

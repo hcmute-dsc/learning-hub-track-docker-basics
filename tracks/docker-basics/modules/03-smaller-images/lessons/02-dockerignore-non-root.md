@@ -145,7 +145,7 @@ Image một stage chạy bằng `root`, image multi-stage chạy bằng `app`. �
 
 Khi làm nhóm, `.dockerignore` được commit cùng `Dockerfile` và người review thường hỏi: "file `.env` đã nằm trong `.dockerignore` và `.gitignore` chưa?". Một mật khẩu đã lọt vào image trên registry phải coi là **đã lộ**: đổi mật khẩu ngay, vì xóa image không đủ, có thể ai đó đã pull về.
 
-Học tiếp ở track Docker nâng cao: chạy container không phải root cho đúng (quyền file, cổng, image nginx không cần root).
+Học tiếp ở track [Docker nâng cao](https://learn.hcmute-dsc.io.vn/tracks/docker-intermediate): chạy container không phải root cho đúng (quyền file, cổng, image nginx không cần root).
 
 ## 7. Khi bị lỗi
 

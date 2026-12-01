@@ -87,7 +87,7 @@ docker run -d --name from-ghcr -p 8080:80 ghcr.io/ten-ban/my-site:1.1.0
 
 Nhóm thường phát hành thế này: merge vào `main`, CI build và push `1.1.0` cùng `latest`, máy chủ chuyển sang `1.1.0`. Có lỗi thì **rollback** (*quay lui*): cho máy chủ chạy lại `1.0.0` trong vài giây, vì image đó vẫn nằm nguyên trên registry.
 
-> **Học tiếp ở track Docker nâng cao:** ghim image bằng digest, và build một image cho nhiều loại CPU.
+> **Học tiếp ở track [Docker nâng cao](https://learn.hcmute-dsc.io.vn/tracks/docker-intermediate):** ghim image bằng digest, và build một image cho nhiều loại CPU.
 
 ## 6. Khi bị lỗi
 

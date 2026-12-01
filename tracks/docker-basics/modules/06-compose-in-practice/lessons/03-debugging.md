@@ -111,7 +111,7 @@ umami-1  | Raw query failed. Code: `28P01`. Message: `password authentication fa
 
 Khi hỏi đồng nghiệp hay mở issue, người có kinh nghiệm luôn gửi kèm kết quả của quy trình 4 bước: trạng thái, vài chục dòng log cuối (đã che mật khẩu), phiên bản (`docker compose version`). Người nhận đọc là hiểu, không phải hỏi lại; hỏi mentor cũng nên như vậy.
 
-> **Học tiếp ở track Docker nâng cao:** ca khó "healthy mà trình duyệt không vào được".
+> **Học tiếp ở track [Docker nâng cao](https://learn.hcmute-dsc.io.vn/tracks/docker-intermediate):** ca khó "healthy mà trình duyệt không vào được".
 
 ## 8. Khi bị lỗi
 
