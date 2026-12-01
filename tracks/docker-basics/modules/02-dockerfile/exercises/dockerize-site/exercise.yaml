@@ -4,7 +4,7 @@ title: "Đóng gói trang web của bạn bằng Docker"
 type: project
 difficulty: medium
 lesson: tags
-estimatedMinutes: 90
+estimatedMinutes: 30
 requiresReview: true
 prerequisites:
   - docker-basics/images-containers/docker-hello
@@ -18,5 +18,5 @@ spec:
       weight: 2
     - criterion: "Image nền có tag cụ thể (không latest); có image tag phiên bản 1.0.0"
       weight: 1
-    - criterion: "README có mục Chạy bằng Docker: lệnh build/run, output docker image ls và docker history (dạng text)"
+    - criterion: "README có mục Chạy bằng Docker với lệnh docker build và docker run"
       weight: 2

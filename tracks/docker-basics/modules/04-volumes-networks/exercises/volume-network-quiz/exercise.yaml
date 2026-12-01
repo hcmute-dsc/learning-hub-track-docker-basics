@@ -4,7 +4,7 @@ title: "Kiểm tra: volume và network"
 type: quiz
 difficulty: easy
 lesson: networks
-estimatedMinutes: 15
+estimatedMinutes: 8
 authors: [github:TienNHM]
 spec:
   passScore: 0.75
@@ -14,7 +14,7 @@ spec:
       prompt: "Chạy Postgres KHÔNG có volume, tạo bảng, rồi `docker rm -f db` và chạy lại. Bảng còn không?"
       options: ["Còn", "Mất"]
       answer: 1
-      explanation: "Container mới không thấy dữ liệu cũ. Vì image postgres khai báo VOLUME, mỗi container được Docker tạo một volume vô danh mới, trống; volume cũ có bảng notes bị bỏ rơi. Chỉ named volume mới cho container sau dùng lại."
+      explanation: "Container mới không thấy dữ liệu cũ: nó nhận một volume vô danh mới, trống, còn volume cũ có bảng notes bị bỏ rơi. Chỉ named volume mới cho container sau dùng lại."
     - id: q2
       type: single
       prompt: "Với `postgres:18-alpine`, gắn named volume vào đâu để giữ dữ liệu?"
@@ -66,3 +66,12 @@ spec:
         - "Không bao giờ"
       answer: 1
       explanation: "Bind mount gắn thẳng thư mục trên máy bạn. Database thì dùng named volume."
+    - id: q9
+      type: single
+      prompt: "Bạn chạy `docker run -d --name live -p 8082:80 -v ./site:/usr/share/nginx/html nginx:1.30-alpine`, rồi sửa và lưu `site/index.html`. Cần làm gì để thấy trang mới?"
+      options:
+        - "Build lại image rồi chạy container mới"
+        - "Chỉ cần tải lại trang trong trình duyệt (F5)"
+        - "Xóa volume site rồi chạy lại container"
+      answer: 1
+      explanation: "Với bind mount, container đọc thẳng thư mục site/ trên máy bạn, nên sửa file là nginx phục vụ bản mới ngay. Build lại chỉ cần khi trang được chép vào image (chương 2)."

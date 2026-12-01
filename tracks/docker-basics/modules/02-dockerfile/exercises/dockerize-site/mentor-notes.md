@@ -4,7 +4,6 @@
 - Sau khi chạy, mở `http://localhost:8080/Dockerfile`, `/README.md`, `/.git/config`. Cả ba phải là 404. Nếu thành viên dùng `COPY . /usr/share/nginx/html` thì các file này lộ ra: chỉ ra bằng chính URL đó, rồi gợi ý tách `site/`.
 - Xem `FROM`: `nginx` hay `nginx:latest` là chưa đạt tiêu chí image nền.
 - Repo portfolio có sẵn cấu trúc khác (ví dụ trang ở `docs/` hay `public/`) thì `COPY docs/ /usr/share/nginx/html/` là đúng; đừng bắt đổi tên thư mục.
-- Phần giải thích `docker history`: chỉ cần thành viên chỉ ra được dòng `COPY` là của mình và các dòng dưới là của nginx. Không cần dùng thuật ngữ chính xác.
 
 ## Lỗi hay gặp
 

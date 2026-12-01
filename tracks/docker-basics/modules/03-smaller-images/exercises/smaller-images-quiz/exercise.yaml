@@ -4,7 +4,7 @@ title: "Kiểm tra: multi-stage, .dockerignore, non-root"
 type: quiz
 difficulty: medium
 lesson: dockerignore-non-root
-estimatedMinutes: 15
+estimatedMinutes: 8
 authors: [github:TienNHM]
 spec:
   passScore: 0.75

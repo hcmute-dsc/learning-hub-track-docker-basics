@@ -2,7 +2,7 @@
 uid: c8c0cee1-2c2b-4a4e-807d-9ac3ae6175de
 slug: networks
 title: "Network: container gọi nhau bằng tên"
-estimatedMinutes: 40
+estimatedMinutes: 12
 objectives:
   - "Tạo network riêng và cho container gọi nhau bằng tên"
   - "Giải thích DNS nội bộ của Docker làm gì"
@@ -17,11 +17,9 @@ terms: [network, DNS, localhost]
 
 Một ứng dụng thật thường có nhiều phần: web, backend, database. Mỗi phần một container. Chúng phải nói chuyện với nhau. Câu hỏi: container `umami` (chương 5) tìm container `db` bằng cách nào?
 
-## 1. Bản chất: mỗi container có một địa chỉ IP, nhưng IP hay đổi
+## 1. Mỗi container có một địa chỉ IP, nhưng IP hay đổi
 
-Mỗi container được gắn vào một **network** (*mạng*) ảo do Docker tạo, và nhận một địa chỉ IP trong mạng đó, ví dụ `172.26.0.2`. Container khác gọi tới IP đó là nói chuyện được.
-
-Vấn đề: IP do Docker cấp **mỗi lần một khác**. Xóa container `db` rồi tạo lại, nó có thể nhận IP mới. Ghi cứng IP vào cấu hình thì hôm nay chạy, mai hỏng.
+Mỗi container được gắn vào một **network** (*mạng*) ảo do Docker tạo, và nhận một địa chỉ IP trong mạng đó, ví dụ `172.26.0.2`. Nhưng IP **mỗi lần một khác**: xóa container `db` rồi tạo lại, nó có thể nhận IP mới.
 
 Giải pháp giống ngoài đời: ta không nhớ số điện thoại của bạn bè, ta lưu **tên** trong danh bạ. **DNS** (*Domain Name System*, hệ thống tên miền) là "danh bạ" của mạng: hỏi tên, nó trả về IP. Trên mỗi network **do bạn tạo**, Docker có sẵn một DNS nội bộ: **tên container chính là tên máy**.
 
@@ -59,7 +57,7 @@ docker run --rm --network lab -e PGPASSWORD=matkhau postgres:18-alpine psql -h d
 - Đây là container **thứ hai**, chỉ dùng một lần (`--rm`), cũng trên network `lab`.
 - `-h db` = *host* (máy) tên `db`. DNS nội bộ đổi `db` thành IP của container `db`.
 - `-e PGPASSWORD=matkhau`: `psql` đọc mật khẩu từ biến này để khỏi hỏi.
-- Kết quả `1`: đếm được một dòng, chính là dòng `Xin chao Docker` của bài trước.
+- Kết quả `1`: chính là dòng `Xin chao Docker` của bài trước.
 
 Xem DNS trả lời gì (dùng image `alpine` nhỏ, lệnh `getent hosts` hỏi địa chỉ của một tên):
 
@@ -71,7 +69,7 @@ docker run --rm --network lab alpine:3.22 getent hosts db
 172.26.0.2        db  db
 ```
 
-Con số IP của bạn có thể khác. Đó chính là lý do ta dùng tên.
+IP của bạn có thể khác. Đó chính là lý do ta dùng tên.
 
 ## 3. Container ngoài network thì không thấy
 
@@ -88,15 +86,6 @@ khong-tim-thay-db
 **Đọc hiểu:** không có `--network lab` thì container vào network mặc định của Docker, nơi không có ai tên `db`. `||` nghĩa là "nếu lệnh trước thất bại thì chạy lệnh sau". Container chỉ thấy nhau khi **cùng network**.
 
 ![Sơ đồ network lab có DNS nội bộ. Bên trong, container psql gọi container db bằng tên ở db:5432; danh bạ DNS đổi tên db thành địa chỉ IP, IP có thể đổi còn tên thì không. Bên ngoài khung, một container không gắn --network lab gọi db thất bại với dòng khong-tim-thay-db, và máy của bạn chỉ vào được container khi có -p. Chú thích: trong container, localhost là chính container đó.](../../../assets/network-dns.png)
-
-```mermaid
-flowchart LR
-  subgraph lab["network lab (có DNS nội bộ)"]
-    A["container psql"] -- "db:5432" --> B["container db<br/>nghe cổng 5432"]
-  end
-  O["container ngoài network"] -. "không thấy db" .-> B
-  H["Máy bạn"] -. "không có -p nên không vào được" .-> B
-```
 
 ## 4. -p chỉ dành cho máy bạn
 
@@ -132,32 +121,28 @@ docker volume rm pgdata
 
 **Đọc hiểu:** xóa container trước, rồi network, rồi volume. Network hay volume còn container dùng thì không xóa được.
 
-## 7. Sắp tới: Compose làm hết việc này
+Đếm lại: `network create`, `volume create`, `run` với một dãy `--network`, `-v`, `-e`… rất dễ gõ sai. Chương 5 viết tất cả vào **một file** `compose.yaml`, và **tên service chính là tên máy**, đúng như bài này.
 
-Đếm lại: `network create`, `volume create`, `run` với một dãy `--network`, `-v`, `-e`, đúng thứ tự… Rất dễ gõ sai. Chương 5 viết tất cả vào **một file** `compose.yaml`. Docker Compose tự tạo một network chung cho mọi service, và **tên service chính là tên máy**, đúng như bài này.
+## 7. Sai lầm thường gặp
 
-## 8. Sai lầm thường gặp
+| Sai lầm | Đúng |
+| --- | --- |
+| Ghi cứng IP `172.x.x.x` vào cấu hình: hỏng khi container được tạo lại | Dùng tên container |
+| Dùng `localhost` để gọi container khác: `Connection refused` | Dùng tên container, ví dụ `db` |
+| Thêm `-p 5432:5432` cho database "cho chắc" | Chỉ `-p` khi máy bạn cần vào |
 
-| Sai lầm | Hậu quả | Đúng |
-| --- | --- | --- |
-| Ghi cứng IP `172.x.x.x` vào cấu hình | Hỏng khi container được tạo lại | Dùng tên container |
-| Dùng `localhost` để gọi container khác | `Connection refused` | Dùng tên container, ví dụ `db` |
-| Quên `--network` ở một container | Không tìm thấy tên | Mọi container cần nói chuyện phải cùng network |
-| Thêm `-p 5432:5432` cho database "cho chắc" | Mở database ra ngoài không cần thiết | Chỉ `-p` khi máy bạn cần vào |
+## 8. Ngoài thực tế
 
-## 9. Ngoài thực tế
+Ở công ty, một hệ thống có thể chia nhiều network: network "frontend" cho web, network "backend" cho API và database. Database chỉ nằm ở network backend, nên dù web bị tấn công, kẻ xấu cũng không gọi thẳng được database. Cấu hình kết nối luôn dùng **tên** (`db`, `api`), không dùng IP.
 
-Ở công ty, một hệ thống có thể có hàng chục container, chia nhiều network: network "frontend" cho web và proxy, network "backend" cho API và database. Database chỉ nằm ở network backend, nên dù web bị tấn công, kẻ xấu cũng không gọi thẳng được database. Cấu hình kết nối luôn dùng **tên** (`db`, `redis`, `api`), không bao giờ dùng IP, để hệ thống chạy được ở mọi máy.
+## 9. Khi bị lỗi
 
-## 10. Khi bị lỗi
-
-| Lỗi | Vì sao | Cách sửa |
-| --- | --- | --- |
-| `could not translate host name "db"` | Hai container không cùng network, hoặc `db` chưa chạy | Kiểm tra `--network lab` ở cả hai; `docker ps` |
-| `Connection refused` | Gọi `localhost` từ trong container, hoặc sai cổng | Dùng tên container và cổng ứng dụng nghe (Postgres: 5432) |
-| `network lab not found` | Chưa tạo network | `docker network create lab` |
-| `network has active endpoints` khi xóa network | Còn container gắn vào | `docker rm -f` container trước |
-| Lỗi khác, hoặc chưa hiểu vì sao | | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| Lỗi | Cách sửa |
+| --- | --- |
+| `could not translate host name "db"` | Cho cả hai container cùng `--network lab`; `docker ps` xem `db` có đang chạy |
+| `Connection refused` | Gọi bằng tên container và cổng ứng dụng nghe (Postgres: 5432), không gọi `localhost` |
+| `network has active endpoints` khi xóa network | Xóa container trước: `docker rm -f db` |
+| Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
 
 ## Tóm tắt
 

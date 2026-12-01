@@ -2,7 +2,7 @@
 uid: 302f5df0-490d-4b09-a42e-406f10ba6c71
 slug: first-dockerfile
 title: "Dockerfile đầu tiên: đóng gói một trang web"
-estimatedMinutes: 45
+estimatedMinutes: 15
 objectives:
   - "Chuẩn bị một trang web tĩnh nhỏ (hoặc dùng portfolio của bạn)"
   - "Viết Dockerfile với FROM, COPY, EXPOSE và hiểu từng dòng"
@@ -60,9 +60,9 @@ body {
 h1 { color: #1a73e8; }
 ```
 
-**Đọc hiểu:** `index.html` là trang chủ (web server tự tìm file tên này), dòng `<link rel="stylesheet" href="style.css">` nạp file CSS nằm cùng thư mục. Đổi "An" thành tên bạn. Dùng portfolio của bạn thì chép toàn bộ file trang web (HTML, CSS, ảnh) vào `site/`.
+**Đọc hiểu:** `index.html` là trang chủ (web server tự tìm file tên này), dòng `<link … href="style.css">` nạp file CSS cùng thư mục. Đổi "An" thành tên bạn. Dùng portfolio thì chép toàn bộ file trang web (HTML, CSS, ảnh) vào `site/`.
 
-Vì sao để trang web trong thư mục con `site/` mà không để ở gốc? Gốc dự án sẽ có thêm `Dockerfile`, `README.md`, sau này cả file mật khẩu `.env`. Những file đó **không được** lọt ra cho người xem trang web. Tách riêng `site/` là cách đơn giản nhất. Chương 3 học thêm `.dockerignore`.
+Vì sao để trang web trong thư mục con `site/`? Gốc dự án sẽ có thêm `Dockerfile`, `README.md`, sau này cả file mật khẩu `.env`. Những file đó **không được** lọt ra cho người xem trang web. Tách riêng `site/` là cách đơn giản nhất.
 
 ## 2. Dockerfile là gì
 
@@ -96,9 +96,9 @@ EXPOSE 80
 | Dòng | Nghĩa đen | Làm gì |
 | --- | --- | --- |
 | `# ...` | | Chú thích, Docker bỏ qua |
-| `FROM nginx:1.30-alpine` | *từ* | Chọn **base image** (*image nền*). Image của bạn bắt đầu từ mọi thứ có trong `nginx:1.30-alpine`: Alpine Linux, nginx, cấu hình sẵn. Mọi Dockerfile bắt đầu bằng `FROM` |
-| `COPY site/ /usr/share/nginx/html/` | *chép* | Chép **nội dung** thư mục `site/` trên máy bạn vào thư mục `/usr/share/nginx/html/` trong image. Đây chính là thư mục bạn đã `ls` ở chương 1, nơi có trang "Welcome to nginx!". File `index.html` của bạn ghi đè file cũ |
-| `EXPOSE 80` | *phơi ra* | Chỉ là **ghi chú** rằng container lắng nghe cổng 80. Nó **không** mở cổng ra máy bạn. Bạn vẫn cần `-p` khi chạy |
+| `FROM nginx:1.30-alpine` | *từ* | Chọn **base image** (*image nền*): image của bạn bắt đầu từ mọi thứ có trong `nginx:1.30-alpine`. Mọi Dockerfile bắt đầu bằng `FROM` |
+| `COPY site/ /usr/share/nginx/html/` | *chép* | Chép **nội dung** thư mục `site/` vào thư mục nginx phục vụ (thư mục bạn đã `ls` ở chương 1). `index.html` của bạn ghi đè trang "Welcome to nginx!" |
+| `EXPOSE 80` | *phơi ra* | Chỉ là **ghi chú** rằng container nghe cổng 80. Nó **không** mở cổng ra máy bạn; vẫn cần `-p` khi chạy |
 
 Không cần dòng lệnh khởi động: image `nginx` đã có sẵn lệnh chạy nginx, image của bạn **thừa hưởng** nó.
 
@@ -127,7 +127,7 @@ IMAGE         ID             DISK USAGE   CONTENT SIZE   EXTRA
 my-site:dev   4b94d65cdf41       92.7MB         26.1MB
 ```
 
-**Đọc hiểu:** image `my-site:dev` đã nằm trên máy. `CONTENT SIZE` là dung lượng nén (lúc tải về), `DISK USAGE` là dung lượng đã giải nén trên ổ đĩa. Gần như toàn bộ là của nginx và Alpine; trang web của bạn chỉ vài KB. (Bản Docker cũ hiện cột `SIZE` thay vì hai cột này.)
+**Đọc hiểu:** image `my-site:dev` đã nằm trên máy. `DISK USAGE` là dung lượng trên ổ đĩa, `CONTENT SIZE` là dung lượng nén lúc tải về (bản Docker cũ chỉ hiện một cột `SIZE`). Gần như toàn bộ là của nginx; trang web của bạn chỉ vài KB.
 
 ## 5. Chạy
 
@@ -135,7 +135,7 @@ my-site:dev   4b94d65cdf41       92.7MB         26.1MB
 docker run -d --name my-site -p 8080:80 my-site:dev
 ```
 
-**Đọc hiểu:** giống hệt chương 1, chỉ khác image: `my-site:dev` thay cho `nginx:1.30-alpine`. Container tên `my-site`, cổng 8080 của máy bạn nối vào cổng 80 của nginx.
+**Đọc hiểu:** giống hệt chương 1, chỉ khác image: `my-site:dev` thay cho `nginx:1.30-alpine`.
 
 Mở <http://localhost:8080>: trang của bạn, có màu xanh của CSS. Kiểm tra bằng dòng lệnh (Windows: `curl.exe`):
 
@@ -159,31 +159,25 @@ docker run -d --name my-site -p 8080:80 my-site:dev
 
 ## 7. Sai lầm thường gặp
 
-| Sai lầm | Hậu quả | Đúng |
-| --- | --- | --- |
-| File tên `Dockerfile.txt` (Windows ẩn đuôi file) | `failed to read dockerfile` | Trong VS Code, tạo file mới gõ đúng `Dockerfile`; bật "File name extensions" trong File Explorer để thấy đuôi |
-| Quên dấu `.` cuối lệnh build | `docker buildx build requires 1 argument` | `docker build -t my-site:dev .` |
-| `COPY site /usr/share/nginx/html` mà thiếu thư mục `site` | `"/site": not found` | Đứng đúng thư mục `my-site/`, kiểm tra tên thư mục |
-| `COPY ../anh.png …` lấy file ngoài thư mục | lỗi `not found` | `COPY` chỉ thấy file trong build context. Chép file vào `site/` |
-| Nghĩ `EXPOSE 80` đã mở cổng | Không vào được trang | Vẫn cần `-p 8080:80` |
-| Sửa HTML mà không build lại | Trang không đổi | Build lại, chạy container mới |
+| Sai lầm | Đúng |
+| --- | --- |
+| File tên `Dockerfile.txt` (Windows ẩn đuôi file), build báo `failed to read dockerfile` | Trong VS Code tạo file mới gõ đúng `Dockerfile` |
+| Quên dấu `.` cuối lệnh build, báo `requires 1 argument` | `docker build -t my-site:dev .` |
+| Nghĩ `EXPOSE 80` đã mở cổng | Vẫn cần `-p 8080:80` |
+| Sửa HTML mà không build lại, trang không đổi | Build lại, chạy container mới |
 
 ## 8. Ngoài thực tế
 
-Trong một dự án nhóm, `Dockerfile` nằm ở gốc repo và được **commit cùng code**. Ai sửa cách đóng gói thì sửa Dockerfile và mở pull request như sửa code: bạn cùng nhóm review, build thử. Nhờ vậy cách tạo image được ghi lại, có lịch sử, không phụ thuộc trí nhớ của một người.
-
-Ở công ty, image thường **không build trên laptop** để đưa lên máy chủ. Máy CI build từ đúng commit đã được review, rồi đẩy lên registry (chương 7). Laptop chỉ build để thử.
+Trong dự án nhóm, `Dockerfile` nằm ở gốc repo và được **commit cùng code**: ai sửa cách đóng gói thì mở pull request, bạn cùng nhóm review và build thử. Ở công ty, image đưa lên máy chủ thường do máy CI build từ đúng commit đã review (chương 7), laptop chỉ build để thử.
 
 ## 9. Khi bị lỗi
 
-| Lỗi | Vì sao | Cách sửa |
-| --- | --- | --- |
-| `failed to read dockerfile: open Dockerfile: no such file or directory` | Đứng sai thư mục, hoặc file tên `Dockerfile.txt` | `cd` vào `my-site/`; đổi tên file |
-| `requires 1 argument` | Quên dấu `.` | Thêm `.` cuối lệnh |
-| Trang hiện **Welcome to nginx!** thay vì trang của bạn | `index.html` không nằm trực tiếp trong `site/` | Kiểm tra `site/index.html` có đúng chỗ, rồi build lại |
-| Trang hiện nhưng không có CSS | Đường dẫn CSS sai, hoặc `style.css` không nằm trong `site/` | Xem `docker exec my-site ls /usr/share/nginx/html` |
-| `port is already allocated` / `name … already in use` | Container cũ còn | `docker rm -f my-site` |
-| Lỗi khác, hoặc chưa hiểu vì sao | | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| Lỗi | Cách sửa |
+| --- | --- |
+| `failed to read dockerfile: open Dockerfile: no such file or directory` | `cd` vào `my-site/`; đổi tên file thành đúng `Dockerfile` |
+| Trang hiện **Welcome to nginx!** thay vì trang của bạn | `index.html` phải nằm trực tiếp trong `site/`; build lại |
+| `port is already allocated` / `name … already in use` | Container cũ còn: `docker rm -f my-site` |
+| Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
 
 ## Tóm tắt
 
