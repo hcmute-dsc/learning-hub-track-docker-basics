@@ -157,13 +157,19 @@ Image nhỏ có lợi gì?
 
 ## 6. Chạy thử
 
-```bash
+```powershell os=windows
+docker run -d --name hello -p 8080:8080 hello-go:multi
+curl.exe http://localhost:8080
+docker logs hello
+```
+
+```bash os=macos,linux
 docker run -d --name hello -p 8080:8080 hello-go:multi
 curl http://localhost:8080
 docker logs hello
 ```
 
-(Windows: `curl.exe`.) Kết quả:
+Kết quả:
 
 ```text
 Xin chào từ Go! Tiến trình đang chạy với user: app
