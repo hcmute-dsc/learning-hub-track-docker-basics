@@ -25,7 +25,6 @@ Trang mỗi image có danh sách tag, biến môi trường và thư mục dữ 
 
 ## Học tiếp
 
-- [Play with Docker](https://labs.play-with-docker.com/): thử lệnh Docker trên trình duyệt.
 - [Docker Learn: All guides](https://docs.docker.com/learn/content/): các guide thực hành chính thức của Docker. Chọn bộ lọc **Level: Beginner** để thấy bài vừa sức, ví dụ viết Dockerfile cho một app Node.js thật. Muốn đóng gói app của chính bạn thì bắt đầu từ đây.
 - Track [Docker nâng cao](https://learn.hcmute-dsc.io.vn/tracks/docker-intermediate) trên Learning Hub: Compose Watch, image an toàn hơn, image nhiều nền tảng, digest.
 - Muốn để máy tự build và đẩy image mỗi lần push code: học track **GitHub Actions và Docker** (`actions-docker`) trên Learning Hub, chương 7 làm đúng việc đó.

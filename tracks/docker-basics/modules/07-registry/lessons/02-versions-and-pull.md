@@ -51,7 +51,7 @@ Khi push `1.1.1`, nhãn `latest` được **dời** sang image mới; `1.1.0` th
 
 ## 3. Pull trên một máy khác
 
-Chọn **một** cách: máy của bạn cùng nhóm, **GitHub Codespaces** hay **Play with Docker** (tab **Cài đặt**, mục 5), hoặc giả lập trên chính máy bạn:
+Chọn **một** cách: máy của bạn cùng nhóm, **GitHub Codespaces** (tab **Cài đặt**, mục 5), hoặc giả lập trên chính máy bạn:
 
 ```bash
 docker image rm ghcr.io/ten-ban/my-site:1.1.0 ghcr.io/ten-ban/my-site:latest

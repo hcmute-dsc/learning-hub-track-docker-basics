@@ -105,10 +105,9 @@ Gặp image cũ chỉ có bản amd64, Docker báo `no matching manifest for lin
 
 ## 5. Máy yếu hoặc không cài được
 
-Không cài được Docker (máy 4 GB RAM, máy trường không cho bật ảo hóa, Windows quá cũ) thì dùng Docker trên trình duyệt:
+Không cài được Docker (máy 4 GB RAM, máy trường không cho bật ảo hóa, Windows quá cũ) thì dùng Docker trên trình duyệt với **GitHub Codespaces**:
 
-- **GitHub Codespaces** (khuyên dùng): tạo một repo trên GitHub → nút **Code** → tab **Codespaces** → **Create codespace on main**. Terminal trong Codespaces có sẵn `docker` và `docker compose`. Tài khoản cá nhân có một lượng giờ miễn phí mỗi tháng; **dừng codespace khi không dùng** (trang [github.com/codespaces](https://github.com/codespaces)) để khỏi tốn giờ. Cổng như 8080 hiện ở tab **Ports**, bấm vào để mở trang.
-- **[Play with Docker](https://labs.play-with-docker.com/)**: đăng nhập bằng tài khoản Docker Hub, mỗi phiên dùng được vài giờ rồi tự xóa. Hợp để thử lệnh ở chương 1–4, không hợp để lưu bài.
+- **GitHub Codespaces**: tạo một repo trên GitHub → nút **Code** → tab **Codespaces** → **Create codespace on main**. Terminal trong Codespaces có sẵn `docker` và `docker compose`. Tài khoản cá nhân có một lượng giờ miễn phí mỗi tháng; **dừng codespace khi không dùng** (trang [github.com/codespaces](https://github.com/codespaces)) để khỏi tốn giờ. Cổng như 8080 hiện ở tab **Ports**, bấm vào để mở trang.
 
 Máy chạy được nhưng chậm: tắt các stack không dùng (`docker compose down`), và trên Windows có thể giới hạn RAM cho WSL. Mở (hoặc tạo) file cấu hình bằng PowerShell:
 

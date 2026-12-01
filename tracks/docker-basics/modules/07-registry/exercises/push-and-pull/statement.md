@@ -5,7 +5,7 @@
 1. Làm theo bài "Push image lên GHCR": tạo PAT, `docker login ghcr.io`, build với tên đầy đủ, `docker push` bản `1.0.0`. Dùng Mac chip Apple thì build kèm `--platform linux/amd64` (hộp ở bài "Phiên bản, digest và pull").
 2. Sửa một chữ trong trang web (sửa lỗi nhỏ), build lại, đặt tag theo semver (bài "Phiên bản, digest và pull"), push kèm `latest`.
 3. Kiểm tra image không có `.env`: `docker run --rm ghcr.io/<tên-github>/my-site:<tag> ls -a /usr/share/nginx/html`. Rồi đổi package sang **public**.
-4. `docker logout ghcr.io`, rồi pull và chạy ở một trong ba nơi: máy khác, Codespaces/Play with Docker, hoặc chính máy bạn sau khi xóa các image `ghcr.io/…`.
+4. `docker logout ghcr.io`, rồi pull và chạy ở một trong ba nơi: máy khác, GitHub Codespaces, hoặc chính máy bạn sau khi xóa các image `ghcr.io/…`.
 5. Thêm vào README mục **Chạy từ GHCR** với lệnh `docker pull` và `docker run`, và link tới package.
 
 ## An toàn với token
