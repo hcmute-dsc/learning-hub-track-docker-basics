@@ -4,7 +4,7 @@ title: "Kiểm tra: Docker Compose"
 type: quiz
 difficulty: medium
 lesson: umami-postgres
-estimatedMinutes: 15
+estimatedMinutes: 8
 authors: [github:TienNHM]
 spec:
   passScore: 0.75
@@ -51,10 +51,10 @@ spec:
       explanation: "`-v` xóa cả volume, mất dữ liệu."
     - id: q6
       type: single
-      prompt: "Bạn sửa `site/index.html` rồi chạy `docker compose up -d`, trang không đổi. Thiếu gì?"
+      prompt: "`compose.yaml` không có bind mount. Bạn sửa `site/index.html` rồi chạy `docker compose up -d`, trang không đổi. Thiếu gì?"
       options: ["--build", "-v", "--name"]
       answer: 0
-      explanation: "Không có `--build`, Compose dùng lại image đã build lần trước."
+      explanation: "Không có `--build`, Compose dùng lại image đã build lần trước. Có bind mount `./site:/usr/share/nginx/html` thì sửa là thấy ngay, không cần build."
     - id: q7
       type: single
       prompt: "Vì sao service `db` không có `ports`?"

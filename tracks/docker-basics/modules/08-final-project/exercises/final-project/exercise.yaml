@@ -4,7 +4,7 @@ title: "Đóng gói một ứng dụng nhiều service"
 type: project
 difficulty: hard
 lesson: project-guide
-estimatedMinutes: 300
+estimatedMinutes: 60
 requiresReview: true
 prerequisites:
   - docker-basics/compose-in-practice/compose-hardening
@@ -13,17 +13,15 @@ authors: [github:TienNHM]
 spec:
   deliverable: github_repo_or_pr
   rubric:
-    - criterion: "Chạy được: clone mới, cp .env.example .env, docker compose up -d --wait là mọi service (ít nhất 3, có database) healthy; các trang mở được"
-      weight: 25
-    - criterion: "Dockerfile: image tự build dùng multi-stage khi cần build, chạy bằng user không phải root, có .dockerignore; mọi image có tag cụ thể"
+    - criterion: "Chạy được: clone mới, cp .env.example .env, docker compose up -d --wait là cả 3 service web, umami, db healthy; các trang mở được"
+      weight: 30
+    - criterion: "Bí mật: không có mật khẩu trong file được commit; .env trong .gitignore và .dockerignore; .env chưa từng có trong lịch sử Git"
       weight: 20
-    - criterion: "Compose: healthcheck cho mọi service, depends_on với condition: service_healthy, named volume cho database, database không mở ports"
+    - criterion: "Compose: healthcheck cho web, umami, db; umami chờ db bằng condition: service_healthy; db có named volume, không mở ports; mọi image có tag cụ thể"
       weight: 15
-    - criterion: "Bí mật: không có mật khẩu trong file được commit; .env trong .gitignore và .dockerignore; .env chưa từng có trong lịch sử Git; image không chứa .env"
+    - criterion: "Registry: image trang web có trên GHCR với tag semver, package public, pull và chạy được trên máy Intel/AMD khi chưa đăng nhập"
       weight: 15
-    - criterion: "Registry: image tự build có trên GHCR, tag semver không bị ghi đè, public, có bản linux/amd64, pull và chạy được khi chưa đăng nhập"
-      weight: 10
-    - criterion: "README: mô tả, sơ đồ service, cách chạy (kể cả tạo .env, lệnh PowerShell), cổng, chạy từ GHCR, mục gỡ lỗi"
-      weight: 10
+    - criterion: "README: mô tả, sơ đồ service, cách chạy (kể cả tạo .env), cổng và tài khoản mặc định, chạy từ GHCR, mục gỡ lỗi"
+      weight: 15
     - criterion: "Quy trình nhóm: nộp bằng pull request, có ít nhất một review của bạn khác và đã phản hồi các góp ý"
       weight: 5
