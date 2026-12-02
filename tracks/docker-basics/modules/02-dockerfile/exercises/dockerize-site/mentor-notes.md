@@ -13,5 +13,5 @@
 
 ## Góp ý nên tránh
 
-- Đòi multi-stage build, `.dockerignore` hay user không phải root: đó là chương 3, ngoài phạm vi bài này.
+- Đòi multi-stage build, `.dockerignore` hay user không phải root: đó là [chương 3](../../../03-smaller-images/lessons/01-multi-stage.md), ngoài phạm vi bài này.
 - Chấm thiết kế giao diện trang web. Bài này chấm việc đóng gói.

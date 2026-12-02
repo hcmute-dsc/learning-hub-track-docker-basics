@@ -84,8 +84,8 @@ Luôn có **ít nhất một điểm làm tốt** và **một gợi ý cụ th�
 | Lỗi | Vì sao | Cách sửa |
 | --- | --- | --- |
 | Không thấy nút **Compare & pull request** | Chưa push nhánh, hoặc đã quá lâu | Tab **Pull requests** → **New pull request**, chọn nhánh `final-project` |
-| Bài của bạn được review chạy không được, máy bạn thì chạy | Thiếu file trong Git, hoặc phụ thuộc thứ chỉ có trên máy bạn | Tự kiểm tra trên bản clone mới (bài trước, mục 3) |
-| Lỗi khác, hoặc chưa hiểu vì sao | | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| Bài của bạn được review chạy không được, máy bạn thì chạy | Thiếu file trong Git, hoặc phụ thuộc thứ chỉ có trên máy bạn | Tự kiểm tra trên bản clone mới ([bài trước, mục 3](01-project-guide.md#3-tự-kiểm-tra-trước-khi-nộp)) |
+| Lỗi khác, hoặc chưa hiểu vì sao | | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#7-hỏi-ở-đâu)) |
 
 ## Tóm tắt
 

@@ -16,7 +16,7 @@ terms: [Compose, compose.yaml, YAML, service, up, down]
 
 # compose.yaml đầu tiên
 
-Chương 4 chạy hai container nói chuyện với nhau đã cần cả chục lệnh, phải gõ đúng thứ tự, đúng từng cờ. **Docker Compose** (*compose* = soạn, sắp xếp, như soạn nhạc cho cả dàn nhạc) gom hết vào một file.
+[Chương 4](../../04-volumes-networks/lessons/02-networks.md) chạy hai container nói chuyện với nhau đã cần cả chục lệnh, phải gõ đúng thứ tự, đúng từng cờ. **Docker Compose** (*compose* = soạn, sắp xếp, như soạn nhạc cho cả dàn nhạc) gom hết vào một file.
 
 ## 1. Compose làm gì cho bạn
 
@@ -49,7 +49,7 @@ danh-sach:
 
 ## 3. Một service
 
-Ở thư mục `my-site` (cạnh `Dockerfile` của chương 2), tạo file `compose.yaml`:
+Ở thư mục `my-site` (cạnh `Dockerfile` của [chương 2](../../02-dockerfile/lessons/01-first-dockerfile.md)), tạo file `compose.yaml`:
 
 ```yaml
 services:
@@ -103,7 +103,7 @@ docker compose up -d --build
 
 **Đọc hiểu:** `--build` build lại image rồi thay container cũ bằng container mới. Không có `--build`, Compose dùng lại image cũ và trang **không đổi**.
 
-**Cách 2: bind mount, sửa là thấy ngay.** Chương 4 đã gắn thư mục trang web vào nginx bằng bind mount. Trong Compose, viết cùng ý đó ở khóa `volumes`:
+**Cách 2: bind mount, sửa là thấy ngay.** [Chương 4](../../04-volumes-networks/lessons/01-volumes.md#4-bind-mount-sửa-trang-web-thấy-ngay) đã gắn thư mục trang web vào nginx bằng bind mount. Trong Compose, viết cùng ý đó ở khóa `volumes`:
 
 ```yaml
 services:
@@ -121,7 +121,7 @@ docker compose up -d
 
 **Đọc hiểu:** `./site:/usr/share/nginx/html` = thư mục `site` cạnh `compose.yaml` (bên trái) hiện ra ở thư mục trang web của nginx (bên phải). Giờ sửa `site/index.html`, lưu, F5 trình duyệt là thấy, **không cần build lại**.
 
-Bind mount chỉ dùng khi code trên máy: file nằm trên máy bạn, **không** nằm trong image. Trước khi đưa image lên registry (chương 7) vẫn phải build lại. Các bài sau bỏ dòng `volumes` này cho gọn; muốn thì thêm lại.
+Bind mount chỉ dùng khi code trên máy: file nằm trên máy bạn, **không** nằm trong image. Trước khi đưa image lên registry ([chương 7](../../07-registry/lessons/01-push-to-ghcr.md)) vẫn phải build lại. Các bài sau bỏ dòng `volumes` này cho gọn; muốn thì thêm lại.
 
 > **Học tiếp:** Compose Watch (tự đồng bộ code vào container) ở track [Docker nâng cao](https://learn.hcmute-dsc.io.vn/tracks/docker-intermediate).
 
@@ -141,8 +141,8 @@ Gần như mọi repo nhiều thành phần đều có `compose.yaml` ở gốc,
 | --- | --- |
 | `no configuration file provided: not found` | `cd` vào thư mục có `compose.yaml` |
 | `did not find expected key` (kèm số dòng) | Xem dòng được báo; `docker compose config` kiểm tra file mà không chạy gì |
-| `port is already allocated` | Container `my-site` của chương 2 còn chạy: `docker rm -f my-site` |
-| Lỗi khác, hoặc chưa hiểu vì sao | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| `port is already allocated` | Container `my-site` của [chương 2](../../02-dockerfile/lessons/01-first-dockerfile.md) còn chạy: `docker rm -f my-site` |
+| Lỗi khác, hoặc chưa hiểu vì sao | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#7-hỏi-ở-đâu)) |
 
 ## Tóm tắt
 

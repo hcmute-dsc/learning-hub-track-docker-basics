@@ -15,7 +15,7 @@ terms: [Dockerfile, build, base image, FROM, COPY, EXPOSE, build context]
 
 # Dockerfile đầu tiên: đóng gói một trang web
 
-Chương 1 chạy image người khác làm sẵn. Giờ bạn tự làm image chứa **trang web của bạn**: lấy `nginx:1.30-alpine` làm nền, rồi chép trang web vào.
+[Chương 1](../../01-images-containers/lessons/02-first-container.md) chạy image người khác làm sẵn. Giờ bạn tự làm image chứa **trang web của bạn**: lấy `nginx:1.30-alpine` làm nền, rồi chép trang web vào.
 
 ## 1. Chuẩn bị trang web
 
@@ -97,7 +97,7 @@ EXPOSE 80
 | --- | --- | --- |
 | `# ...` | | Chú thích, Docker bỏ qua |
 | `FROM nginx:1.30-alpine` | *từ* | Chọn **base image** (*image nền*): image của bạn bắt đầu từ mọi thứ có trong `nginx:1.30-alpine`. Mọi Dockerfile bắt đầu bằng `FROM` |
-| `COPY site/ /usr/share/nginx/html/` | *chép* | Chép **nội dung** thư mục `site/` vào thư mục nginx phục vụ (thư mục bạn đã `ls` ở chương 1). `index.html` của bạn ghi đè trang "Welcome to nginx!" |
+| `COPY site/ /usr/share/nginx/html/` | *chép* | Chép **nội dung** thư mục `site/` vào thư mục nginx phục vụ (thư mục bạn đã `ls` ở [chương 1](../../01-images-containers/lessons/03-container-lifecycle.md#3-vào-bên-trong-exec)). `index.html` của bạn ghi đè trang "Welcome to nginx!" |
 | `EXPOSE 80` | *phơi ra* | Chỉ là **ghi chú** rằng container nghe cổng 80. Nó **không** mở cổng ra máy bạn; vẫn cần `-p` khi chạy |
 
 Không cần dòng lệnh khởi động: image `nginx` đã có sẵn lệnh chạy nginx, image của bạn **thừa hưởng** nó.
@@ -113,7 +113,7 @@ docker build -t my-site:dev .
 **Đọc hiểu:**
 
 - `build`: đọc `Dockerfile`, tạo image.
-- `-t my-site:dev`: `-t` = *tag*, đặt tên `my-site` và tag `dev` cho image. Bài 3 nói kỹ về tag.
+- `-t my-site:dev`: `-t` = *tag*, đặt tên `my-site` và tag `dev` cho image. [Bài 3](03-tags.md) nói kỹ về tag.
 - `.` ở cuối: **build context** (*bối cảnh build*), thư mục bạn đưa cho Docker. Docker tìm `Dockerfile` trong đó, và `COPY` chỉ lấy được file **nằm trong** thư mục này. `.` nghĩa là "thư mục hiện tại". **Đừng quên dấu chấm.**
 
 Output kết thúc bằng dòng `naming to docker.io/library/my-site:dev` là xong. Kiểm tra:
@@ -135,7 +135,7 @@ my-site:dev   4b94d65cdf41       92.7MB         26.1MB
 docker run -d --name my-site -p 8080:80 my-site:dev
 ```
 
-**Đọc hiểu:** giống hệt chương 1, chỉ khác image: `my-site:dev` thay cho `nginx:1.30-alpine`.
+**Đọc hiểu:** giống hệt [chương 1](../../01-images-containers/lessons/02-first-container.md), chỉ khác image: `my-site:dev` thay cho `nginx:1.30-alpine`.
 
 Mở <http://localhost:8080>: trang của bạn, có màu xanh của CSS. Kiểm tra bằng dòng lệnh:
 
@@ -159,7 +159,7 @@ docker build -t my-site:dev .
 docker run -d --name my-site -p 8080:80 my-site:dev
 ```
 
-**Đọc hiểu:** xóa container cũ (giải phóng tên và cổng 8080), build image mới cùng tên `my-site:dev`, chạy container mới từ image mới. Chương 5, Docker Compose gộp ba bước này thành một lệnh.
+**Đọc hiểu:** xóa container cũ (giải phóng tên và cổng 8080), build image mới cùng tên `my-site:dev`, chạy container mới từ image mới. [Chương 5](../../05-compose/lessons/01-compose-basics.md), Docker Compose gộp ba bước này thành một lệnh.
 
 ## 7. Sai lầm thường gặp
 
@@ -172,7 +172,7 @@ docker run -d --name my-site -p 8080:80 my-site:dev
 
 ## 8. Ngoài thực tế
 
-Trong dự án nhóm, `Dockerfile` nằm ở gốc repo và được **commit cùng code**: ai sửa cách đóng gói thì mở pull request, bạn cùng nhóm review và build thử. Ở công ty, image đưa lên máy chủ thường do máy CI build từ đúng commit đã review (chương 7), laptop chỉ build để thử.
+Trong dự án nhóm, `Dockerfile` nằm ở gốc repo và được **commit cùng code**: ai sửa cách đóng gói thì mở pull request, bạn cùng nhóm review và build thử. Ở công ty, image đưa lên máy chủ thường do máy CI build từ đúng commit đã review ([chương 7](../../07-registry/lessons/01-push-to-ghcr.md)), laptop chỉ build để thử.
 
 ## 9. Khi bị lỗi
 
@@ -181,7 +181,7 @@ Trong dự án nhóm, `Dockerfile` nằm ở gốc repo và được **commit c�
 | `failed to read dockerfile: open Dockerfile: no such file or directory` | `cd` vào `my-site/`; đổi tên file thành đúng `Dockerfile` |
 | Trang hiện **Welcome to nginx!** thay vì trang của bạn | `index.html` phải nằm trực tiếp trong `site/`; build lại |
 | `port is already allocated` / `name … already in use` | Container cũ còn: `docker rm -f my-site` |
-| Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#7-hỏi-ở-đâu)) |
 
 ## Tóm tắt
 

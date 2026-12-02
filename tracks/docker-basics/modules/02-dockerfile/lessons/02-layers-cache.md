@@ -15,13 +15,13 @@ terms: [layer, writable layer, history, cache, RUN, WORKDIR]
 
 # Layer và cache: vì sao build lần hai nhanh
 
-Bài trước build image `my-site:dev`. Bài này mở image ra xem nó được xếp thế nào, để hiểu vì sao build lần hai nhanh và vì sao thứ tự lệnh trong Dockerfile quan trọng.
+[Bài trước](01-first-dockerfile.md) build image `my-site:dev`. Bài này mở image ra xem nó được xếp thế nào, để hiểu vì sao build lần hai nhanh và vì sao thứ tự lệnh trong Dockerfile quan trọng.
 
 ## 1. Image là một chồng layer
 
 Image là **một chồng layer** (*lớp*), xếp như các tầng bánh. Mỗi lệnh `FROM`, `COPY`, `RUN` trong Dockerfile tạo ra một layer chứa **phần thay đổi** của bước đó. Mọi layer của image đều **chỉ đọc**.
 
-Khi chạy container, Docker đặt thêm **một lớp ghi** (*writable layer*) mỏng lên trên cùng, **riêng cho container đó**. Mọi file container tạo hay sửa đều nằm ở lớp này, nên xóa container là mất chúng, còn image vẫn nguyên (chương 4 dựa vào ý này).
+Khi chạy container, Docker đặt thêm **một lớp ghi** (*writable layer*) mỏng lên trên cùng, **riêng cho container đó**. Mọi file container tạo hay sửa đều nằm ở lớp này, nên xóa container là mất chúng, còn image vẫn nguyên ([chương 4](../../04-volumes-networks/lessons/01-volumes.md) dựa vào ý này).
 
 ![Image my-site:dev vẽ như bánh nhiều tầng chỉ đọc: tầng dưới là Alpine Linux, giữa là các layer của nginx 1.30, trên là layer COPY site/ của bạn. Trên cùng có hai lớp ghi riêng, một của container my-site và một của container my-site-2, cùng đặt lên chồng layer dùng chung. Khung ghi nhớ bên phải: mỗi FROM, COPY, RUN tạo một layer; layer không bao giờ bị sửa; container ghi vào lớp ghi riêng; docker rm xóa lớp ghi còn image vẫn nguyên.](../../../assets/image-layers.png)
 
@@ -116,9 +116,9 @@ Một Dockerfile sai thứ tự có thể làm mỗi lần CI chạy chậm thê
 | Triệu chứng | Cách sửa |
 | --- | --- |
 | Build xong mà trang vẫn cũ | Chạy container mới từ image mới: `docker rm -f my-site` rồi `docker run` lại |
-| Build lần nào cũng chậm như lần đầu | Đưa bước chậm lên trên bước hay đổi, như mục 3 |
+| Build lần nào cũng chậm như lần đầu | Đưa bước chậm lên trên bước hay đổi, như [mục 3](#3-thứ-tự-lệnh-ít-đổi-ở-trên-hay-đổi-ở-dưới) |
 | Nghi cache cũ gây lỗi lạ | Build lại từ đầu: `docker build --no-cache -t my-site:dev .` |
-| Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#7-hỏi-ở-đâu)) |
 
 ## Tóm tắt
 

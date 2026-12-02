@@ -1,6 +1,6 @@
 Hoàn thiện repo trang web của bạn để **người khác clone về là chạy được** cả trang web, Umami và Postgres, và không lộ mật khẩu nào.
 
-Làm tiếp trên repo của bài dự án chương 2, dùng `compose.yaml` của bài "Healthcheck".
+Làm tiếp trên repo của [bài dự án chương 2](../../../02-dockerfile/exercises/dockerize-site/statement.md), dùng `compose.yaml` của bài [Healthcheck](../../lessons/02-healthcheck.md#3-composeyaml-có-healthcheck).
 
 ## Yêu cầu
 

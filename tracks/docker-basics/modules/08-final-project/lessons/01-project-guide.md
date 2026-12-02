@@ -16,7 +16,7 @@ terms: [README, rubric]
 
 # Hướng dẫn dự án cuối
 
-Dự án cuối **không phải dự án mới**. Bạn lấy repo trang web + Umami + Postgres đã làm ở chương 5–6, đưa image lên GHCR như chương 7, rồi đánh bóng để người khác mở ra là hiểu, clone về là chạy được.
+Dự án cuối **không phải dự án mới**. Bạn lấy repo trang web + Umami + Postgres đã làm ở chương 5–6, đưa image lên GHCR như [chương 7](../../07-registry/lessons/01-push-to-ghcr.md), rồi đánh bóng để người khác mở ra là hiểu, clone về là chạy được.
 
 ## 1. Bài nộp cần có
 
@@ -31,9 +31,9 @@ Dự án cuối **không phải dự án mới**. Bạn lấy repo trang web + U
 | Image trang web trên **GHCR**, tag semver, package public, chạy được trên máy Intel/AMD | 7 |
 | **README** đủ để người lạ chạy được | 8 |
 
-Hầu hết các dòng bạn đã làm trong bài "Stack Compose chạy được trên máy người khác" (chương 6). Dùng Mac chip Apple thì build image với `--platform linux/amd64` (chương 7, bài "Phiên bản, digest và pull", hộp Mac chip Apple) để mentor chạy được.
+Hầu hết các dòng bạn đã làm trong bài [Stack Compose chạy được trên máy người khác](../../06-compose-in-practice/exercises/compose-hardening/statement.md) (chương 6). Dùng Mac chip Apple thì build image với `--platform linux/amd64` (chương 7, bài [Phiên bản, digest và pull](../../07-registry/lessons/02-versions-and-pull.md#3-pull-trên-một-máy-khác), hộp Mac chip Apple) để mentor chạy được.
 
-**Điểm cộng (không bắt buộc):** chép thư mục `hello-go` của chương 3 (Dockerfile multi-stage, chạy bằng user không phải root) vào repo, rồi thêm một service:
+**Điểm cộng (không bắt buộc):** chép thư mục `hello-go` của [chương 3](../../03-smaller-images/lessons/01-multi-stage.md#2-chuẩn-bị-ứng-dụng) (Dockerfile multi-stage, chạy bằng user không phải root) vào repo, rồi thêm một service:
 
 ```yaml
   hello:
@@ -106,7 +106,7 @@ Thêm: `docker logout ghcr.io` rồi `docker pull` image của bạn vẫn đư�
 
 ## 4. Rubric
 
-Mentor chấm theo **rubric** (*bảng tiêu chí chấm*) trong bài tập "Dự án cuối". Đọc rubric **trước** khi làm: chạy được trên bản clone mới và không lộ bí mật là hai tiêu chí nặng nhất.
+Mentor chấm theo **rubric** (*bảng tiêu chí chấm*) trong bài tập [Dự án cuối](../exercises/final-project/statement.md). Đọc rubric **trước** khi làm: chạy được trên bản clone mới và không lộ bí mật là hai tiêu chí nặng nhất.
 
 ## 5. Ngoài thực tế
 
@@ -119,8 +119,8 @@ Repo bạn vừa làm có đúng hình dạng của một dịch vụ thật: co
 | Lỗi | Cách sửa |
 | --- | --- |
 | Bản clone mới thiếu file, build lỗi `not found` | `git status` ở thư mục gốc; commit file thiếu |
-| Mentor pull image báo `denied` | Package còn private: đổi sang public (chương 7) |
-| Lỗi khác, hoặc chưa hiểu vì sao | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| Mentor pull image báo `denied` | Package còn private: đổi sang public ([chương 7](../../07-registry/lessons/01-push-to-ghcr.md#6-xem-và-đổi-visibility)) |
+| Lỗi khác, hoặc chưa hiểu vì sao | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#7-hỏi-ở-đâu)) |
 
 ## Tóm tắt
 

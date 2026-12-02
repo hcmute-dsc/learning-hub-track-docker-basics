@@ -5,13 +5,13 @@ Làm theo thứ tự, ghi điểm cho từng tiêu chí của rubric:
 1. **Đọc README như người lạ.** Chỉ dùng những gì README ghi. Thiếu bước tạo `.env` hay sai lệnh là trừ ở tiêu chí README, kể cả khi bạn tự đoán ra được.
 2. **Clone mới và chạy:** `cp .env.example .env`, `docker compose up -d --wait`, `docker compose ps`. Cả ba service `web`, `umami`, `db` phải healthy. Mở các trang trong README.
 3. **Bí mật:** đọc `compose.yaml`, `.env.example` tìm chuỗi giống mật khẩu thật; `git log --all --oneline -- .env` không in gì.
-4. **GHCR:** `docker logout ghcr.io` rồi `docker pull` image trong README, chạy thử với cổng ghi trong README. Gặp `no matching manifest for linux/amd64` thì thành viên dùng Mac chip Apple và chỉ push bản arm64: hướng dẫn build lại bằng `docker build --platform linux/amd64 -t <image>:<tag-mới> .` rồi push (hộp Mac chip Apple ở chương 7, bài "Phiên bản, digest và pull"). Mentor dùng Mac chip Apple thì kiểm tra ngược lại: `docker pull --platform linux/amd64 <image>` phải được.
+4. **GHCR:** `docker logout ghcr.io` rồi `docker pull` image trong README, chạy thử với cổng ghi trong README. Gặp `no matching manifest for linux/amd64` thì thành viên dùng Mac chip Apple và chỉ push bản arm64: hướng dẫn build lại bằng `docker build --platform linux/amd64 -t <image>:<tag-mới> .` rồi push (hộp Mac chip Apple ở chương 7, bài [Phiên bản, digest và pull](../../../07-registry/lessons/02-versions-and-pull.md#3-pull-trên-một-máy-khác)). Mentor dùng Mac chip Apple thì kiểm tra ngược lại: `docker pull --platform linux/amd64 <image>` phải được.
 5. **PR:** có review của bạn khác với nhận xét cụ thể, và thành viên đã trả lời hoặc sửa.
 6. Xong thì `docker compose down -v` và xóa image đã pull.
 
 ## Điểm cộng
 
-Có service `hello` (hello-go của chương 3): ghi nhận trong nhận xét nếu Dockerfile multi-stage và `docker compose exec hello whoami` in `app`. Không cộng vào rubric, không trừ điểm nếu thiếu. Nếu có, service này cũng nên có healthcheck, nhưng thiếu thì chỉ gợi ý.
+Có service `hello` (hello-go của [chương 3](../../../03-smaller-images/lessons/01-multi-stage.md#2-chuẩn-bị-ứng-dụng)): ghi nhận trong nhận xét nếu Dockerfile multi-stage và `docker compose exec hello whoami` in `app`. Không cộng vào rubric, không trừ điểm nếu thiếu. Nếu có, service này cũng nên có healthcheck, nhưng thiếu thì chỉ gợi ý.
 
 ## Lỗi hay gặp
 

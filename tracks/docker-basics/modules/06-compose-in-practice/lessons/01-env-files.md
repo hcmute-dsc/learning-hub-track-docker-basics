@@ -15,7 +15,7 @@ terms: [.env, variable substitution, env_file, .env.example, .gitignore]
 
 # Mật khẩu ra .env, ngoài Git
 
-`compose.yaml` của chương 5 có mật khẩu nằm thẳng trong file, và file đó sẽ lên GitHub. Repo public thì mật khẩu **lộ cho cả thế giới**: có những con bot chuyên quét GitHub tìm mật khẩu, tính bằng phút.
+`compose.yaml` của [chương 5](../../05-compose/lessons/02-umami-postgres.md) có mật khẩu nằm thẳng trong file, và file đó sẽ lên GitHub. Repo public thì mật khẩu **lộ cho cả thế giới**: có những con bot chuyên quét GitHub tìm mật khẩu, tính bằng phút.
 
 Nguyên tắc: **cấu hình nằm trong Git; bí mật nằm ngoài Git.**
 
@@ -53,7 +53,7 @@ APP_SECRET=doi-chuoi-ngau-nhien-nay
 
 **Đọc hiểu:** mỗi dòng một cặp `TÊN=giá trị`, **không** có dấu cách quanh `=`, không cần nháy. Đổi hai giá trị thành chuỗi dài, khó đoán của riêng bạn.
 
-**Mật khẩu chỉ dùng chữ cái, chữ số, `-` và `_`**, và dài (ví dụ 32 ký tự). Mục 3 ghép mật khẩu vào giữa `DATABASE_URL`, nơi `@ : / # ? %` có nghĩa riêng, còn `$` bị Compose hiểu là đầu một biến. Độ khó đoán đến từ độ dài, không cần ký tự lạ.
+**Mật khẩu chỉ dùng chữ cái, chữ số, `-` và `_`**, và dài (ví dụ 32 ký tự). [Mục 3](#3-thay-mật-khẩu-trong-composeyaml-bằng-chỗ-trống) ghép mật khẩu vào giữa `DATABASE_URL`, nơi `@ : / # ? %` có nghĩa riêng, còn `$` bị Compose hiểu là đầu một biến. Độ khó đoán đến từ độ dài, không cần ký tự lạ.
 
 Tạo bằng trình soạn thảo, đừng bằng `echo … > .env` trong Windows PowerShell 5.1: nó ghi file mã hóa UTF-16, Compose đọc không được.
 
@@ -110,7 +110,7 @@ docker compose config
 
 ## 5. Bắt đầu lại sạch sẽ
 
-Volume của chương 5 đã khởi tạo với mật khẩu cũ, và Postgres chỉ đặt mật khẩu **lần đầu** (chương 4). Với mật khẩu mới, Umami sẽ bị từ chối. Xóa dữ liệu thử nghiệm và chạy lại:
+Volume của [chương 5](../../05-compose/lessons/02-umami-postgres.md) đã khởi tạo với mật khẩu cũ, và Postgres chỉ đặt mật khẩu **lần đầu** ([chương 4](../../04-volumes-networks/lessons/01-volumes.md)). Với mật khẩu mới, Umami sẽ bị từ chối. Xóa dữ liệu thử nghiệm và chạy lại:
 
 ```bash
 docker compose down -v
@@ -119,7 +119,7 @@ docker compose up -d
 
 ## 6. Giữ .env ngoài Git
 
-Tạo (hoặc sửa) file `.gitignore` ở gốc repo, thêm dòng `.env`. Thêm `.env` vào cả `.dockerignore` (chương 3) để nó không lọt vào image. Rồi tạo `.env.example` và **commit file này**:
+Tạo (hoặc sửa) file `.gitignore` ở gốc repo, thêm dòng `.env`. Thêm `.env` vào cả `.dockerignore` ([chương 3](../../03-smaller-images/lessons/02-dockerignore-non-root.md#3-dockerignore)) để nó không lọt vào image. Rồi tạo `.env.example` và **commit file này**:
 
 ```text
 # Copy file này thành .env rồi đổi giá trị. KHÔNG commit .env.
@@ -154,7 +154,7 @@ git status
 | `The "POSTGRES_PASSWORD" variable is not set` hoặc `env file …/.env not found` | Chưa có `.env` cạnh `compose.yaml`, hoặc sai tên biến: `cp .env.example .env`, so tên biến hai bên |
 | `password authentication failed` | Volume cũ giữ mật khẩu cũ: `docker compose down -v` (mất dữ liệu thử) rồi `up -d` |
 | `unexpected character` khi đọc `.env` | File tạo bằng `echo >` trong PowerShell 5.1: xóa, tạo lại bằng VS Code |
-| Lỗi khác, hoặc chưa hiểu vì sao | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu"). Nhớ **che mật khẩu** |
+| Lỗi khác, hoặc chưa hiểu vì sao | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#7-hỏi-ở-đâu)). Nhớ **che mật khẩu** |
 
 ## Tóm tắt
 

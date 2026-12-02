@@ -19,7 +19,7 @@ git config --global user.name "Tên của bạn"
 git config --global user.email "email-github-cua-ban@example.com"
 ```
 
-**Tài khoản GitHub** ([đăng ký](https://github.com/signup)): để nộp bài và, ở chương 7, đưa image lên GitHub Container Registry. Tham gia **Discord của CLB** để hỏi bài.
+**Tài khoản GitHub** ([đăng ký](https://github.com/signup)): để nộp bài và, ở [chương 7](../modules/07-registry/lessons/01-push-to-ghcr.md), đưa image lên GitHub Container Registry. Tham gia **Discord của CLB** để hỏi bài.
 
 **Trình soạn thảo:** [VS Code](https://code.visualstudio.com/) hoặc bất kỳ trình nào bạn quen.
 
@@ -51,7 +51,7 @@ Cần Windows 10 bản 22H2 trở lên, hoặc Windows 11, 64-bit.
 3. Tải [Docker Desktop for Windows](https://docs.docker.com/desktop/setup/install/windows-install/), cài với lựa chọn **Use WSL 2 instead of Hyper-V**.
 4. Mở Docker Desktop, chờ tới khi góc dưới bên trái báo **Engine running**.
 
-Vì sao cần WSL2: container cần **kernel Linux** (phần lõi của hệ điều hành Linux). Windows không có, nên Docker Desktop chạy một máy Linux nhỏ trong WSL2. Bài 1 của chương 1 giải thích kỹ hơn.
+Vì sao cần WSL2: container cần **kernel Linux** (phần lõi của hệ điều hành Linux). Windows không có, nên Docker Desktop chạy một máy Linux nhỏ trong WSL2. [Bài 1 của chương 1](../modules/01-images-containers/lessons/01-why-docker.md#4-container-không-phải-máy-ảo) giải thích kỹ hơn.
 
 ### macOS: Docker Desktop
 
@@ -89,7 +89,7 @@ This message shows that your installation appears to be working correctly.
 
 **Đọc hiểu:** `docker run` tạo và chạy một container từ image `hello-world`; máy chưa có image thì Docker tự tải về. `--rm` (*remove*) tự xóa container khi nó chạy xong. Thấy dòng `Hello from Docker!` nghĩa là cả chuỗi đều chạy: lệnh `docker`, chương trình nền của Docker, mạng để tải image, và kernel Linux.
 
-Kiểm tra thêm Compose (dùng từ chương 5):
+Kiểm tra thêm Compose (dùng từ [chương 5](../modules/05-compose/lessons/01-compose-basics.md)):
 
 ```bash
 docker compose version
@@ -128,13 +128,13 @@ Chạy `wsl --shutdown` trong PowerShell rồi mở lại Docker Desktop để �
 
 | Lỗi | Cách sửa |
 | --- | --- |
-| `Virtualization support not detected` hoặc Docker Desktop không khởi động | Bật ảo hóa trong BIOS (mục 2, bước 1) |
+| `Virtualization support not detected` hoặc Docker Desktop không khởi động | Bật ảo hóa trong BIOS ([mục 2](#windows-docker-desktop-với-wsl2), bước 1) |
 | `WSL 2 installation is incomplete` hoặc `WSL update failed` | PowerShell admin: `wsl --update`, rồi khởi động lại máy |
 | `Cannot connect to the Docker daemon` / `error during connect` | Docker chưa chạy. Mở Docker Desktop và chờ **Engine running**. Ubuntu: `sudo systemctl start docker` |
-| `permission denied while trying to connect to the Docker daemon socket` (Ubuntu) | Chưa vào nhóm `docker`: chạy `usermod` ở mục 2 rồi đăng nhập lại |
-| `Bind for 0.0.0.0:8080 failed: port is already allocated` | Cổng 8080 đang bị dùng. `docker ps` tìm container đang giữ cổng rồi `docker rm -f <tên>`; không phải container thì tìm chương trình giữ cổng (bảng ở mục 1), hoặc đổi cổng, ví dụ `-p 8081:80` |
+| `permission denied while trying to connect to the Docker daemon socket` (Ubuntu) | Chưa vào nhóm `docker`: chạy `usermod` ở [mục 2](#linux-ubuntu-docker-engine) rồi đăng nhập lại |
+| `Bind for 0.0.0.0:8080 failed: port is already allocated` | Cổng 8080 đang bị dùng. `docker ps` tìm container đang giữ cổng rồi `docker rm -f <tên>`; không phải container thì tìm chương trình giữ cổng (bảng ở [mục 1](#1-chuẩn-bị-chung)), hoặc đổi cổng, ví dụ `-p 8081:80` |
 | `No such file or directory` với đường dẫn lạ như `C:/Program Files/Git/usr/...` | Đang dùng Git Bash. Chuyển sang PowerShell |
-| Lỗi khác, hoặc chưa hiểu vì sao | Hỏi mentor theo mục 7 bên dưới, công khai hay **nhắn riêng** đều được |
+| Lỗi khác, hoặc chưa hiểu vì sao | Hỏi mentor theo [mục 7](#7-hỏi-ở-đâu) bên dưới, công khai hay **nhắn riêng** đều được |
 
 ## 7. Hỏi ở đâu
 
@@ -146,4 +146,4 @@ Chạy `wsl --shutdown` trong PowerShell rồi mở lại Docker Desktop để �
 
 Mọi người trong CLB theo [Quy tắc ứng xử](https://github.com/hcmute-dsc/.github/blob/master/CODE_OF_CONDUCT.md): không ai được chê câu hỏi của bạn, và câu hỏi riêng được giữ kín. Bị đối xử không đúng thì nhắn riêng Ban chủ nhiệm trên Discord.
 
-Khi hỏi, gửi kèm: bạn đang ở bài nào, lệnh đã chạy, kết quả `docker --version`, và ảnh chụp lỗi. Track này có mật khẩu (file `.env`, chương 6) và token GitHub (chương 7): **che phần đó** trước khi gửi ảnh hay dán log. Lỡ dán token rồi thì thu hồi nó ngay (chương 7 chỉ cách), không sao cả.
+Khi hỏi, gửi kèm: bạn đang ở bài nào, lệnh đã chạy, kết quả `docker --version`, và ảnh chụp lỗi. Track này có mật khẩu (file `.env`, [chương 6](../modules/06-compose-in-practice/lessons/01-env-files.md)) và token GitHub ([chương 7](../modules/07-registry/lessons/01-push-to-ghcr.md)): **che phần đó** trước khi gửi ảnh hay dán log. Lỡ dán token rồi thì thu hồi nó ngay (chương 7 chỉ cách), không sao cả.

@@ -1,4 +1,4 @@
-Review pull request dự án cuối của một bạn cùng track, theo bài "Nộp qua pull request và review bài của bạn khác". Đánh dấu từng mục khi xong.
+Review pull request dự án cuối của một bạn cùng track, theo bài [Nộp qua pull request và review bài của bạn khác](../../lessons/02-review-workflow.md). Đánh dấu từng mục khi xong.
 
 ## Tìm người để review
 
@@ -6,7 +6,7 @@ Mentor sẽ ghép cặp trong kênh Discord của track. Chưa được ghép th
 
 ## Cách làm
 
-Làm đúng 5 bước ở mục 2 của bài học. Bước nào bị kẹt (README thiếu, lệnh lỗi) thì **đó chính là góp ý**: ghi lại lệnh bạn chạy và thông báo lỗi bạn thấy.
+Làm đúng 5 bước ở [mục 2 của bài học](../../lessons/02-review-workflow.md#2-review-bài-của-bạn-khác). Bước nào bị kẹt (README thiếu, lệnh lỗi) thì **đó chính là góp ý**: ghi lại lệnh bạn chạy và thông báo lỗi bạn thấy.
 
 Viết nhận xét trực tiếp trên pull request của bạn mình (tab **Files changed** để bình luận từng dòng, hoặc **Conversation** để nhận xét chung).
 

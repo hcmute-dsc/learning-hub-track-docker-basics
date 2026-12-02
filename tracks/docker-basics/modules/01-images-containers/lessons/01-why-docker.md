@@ -29,7 +29,7 @@ Nhóm bạn làm đồ án web. An dùng Node 22 và Postgres 18. Máy Bình có
 | **Container** | *thùng hàng* | Một bản **đang chạy** của image, có file và tiến trình riêng | Món ăn nấu từ công thức | Một **object** tạo từ class |
 | **Registry** | *sổ đăng ký, kho* | Kho chứa image trên mạng để tải về và chia sẻ | Trang web chia sẻ công thức | Kho thư viện như npm, PyPI |
 
-Từ **một** image chạy được **nhiều** container, không đụng nhau. Container ghi file thì ghi vào phần riêng của nó, image **không đổi**. Hai registry hay gặp là Docker Hub (mặc định) và GitHub Container Registry, viết tắt GHCR (chương 7).
+Từ **một** image chạy được **nhiều** container, không đụng nhau. Container ghi file thì ghi vào phần riêng của nó, image **không đổi**. Hai registry hay gặp là Docker Hub (mặc định) và GitHub Container Registry, viết tắt GHCR ([chương 7](../../07-registry/lessons/01-push-to-ghcr.md)).
 
 ```mermaid
 flowchart LR
@@ -50,7 +50,7 @@ ghcr.io/ten-ban/my-site:1.0.0
 **Đọc hiểu:**
 
 - Trước dấu `:` là **tên**, có thể kèm registry như `ghcr.io/ten-ban/`. Không ghi registry thì là Docker Hub.
-- Sau dấu `:` là **tag** (*nhãn*), thường là phiên bản. `1.30-alpine` là nginx bản 1.30 trên Alpine Linux (một bản Linux rất nhỏ). Chương 2 nói kỹ về tag.
+- Sau dấu `:` là **tag** (*nhãn*), thường là phiên bản. `1.30-alpine` là nginx bản 1.30 trên Alpine Linux (một bản Linux rất nhỏ). [Chương 2](../../02-dockerfile/lessons/03-tags.md) nói kỹ về tag.
 
 ## 4. Container không phải máy ảo
 
@@ -78,7 +78,7 @@ flowchart LR
 
 ## 5. Kiểm tra cài đặt
 
-Làm theo tab **Cài đặt** của track nếu chưa cài. Rồi chạy:
+Làm theo tab [**Chuẩn bị máy**](../../../docs/setup.md) của track nếu chưa cài. Rồi chạy:
 
 ```bash
 docker run --rm hello-world
@@ -100,16 +100,16 @@ docker run --rm hello-world
 
 ## 7. Ngoài thực tế
 
-Ở công ty, người mới vào nhóm chạy một lệnh `docker compose up` (chương 5) là có đủ database và backend, thay vì mất một ngày cài đặt. Máy CI (máy chạy kiểm tra tự động) build image và chạy test, rồi máy chủ `pull` đúng image đó về chạy. Thứ chạy trên máy chủ giống hệt thứ đã test.
+Ở công ty, người mới vào nhóm chạy một lệnh `docker compose up` ([chương 5](../../05-compose/lessons/01-compose-basics.md)) là có đủ database và backend, thay vì mất một ngày cài đặt. Máy CI (máy chạy kiểm tra tự động) build image và chạy test, rồi máy chủ `pull` đúng image đó về chạy. Thứ chạy trên máy chủ giống hệt thứ đã test.
 
 ## 8. Khi bị lỗi
 
 | Lỗi | Cách sửa |
 | --- | --- |
 | `Cannot connect to the Docker daemon` / `error during connect` | Mở Docker Desktop, chờ **Engine running** |
-| `'docker' is not recognized` / `command not found` | Cài theo tab **Cài đặt**, rồi mở terminal mới |
-| `WSL 2 installation is incomplete` | Tab **Cài đặt** → mục "Khi bị lỗi" |
-| Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| `'docker' is not recognized` / `command not found` | Cài theo tab [**Chuẩn bị máy**](../../../docs/setup.md#2-cài-docker), rồi mở terminal mới |
+| `WSL 2 installation is incomplete` | Tab **Chuẩn bị máy** → mục [Khi bị lỗi](../../../docs/setup.md#6-khi-bị-lỗi) |
+| Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#7-hỏi-ở-đâu)) |
 
 ## Tóm tắt
 

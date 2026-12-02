@@ -1,22 +1,22 @@
-Đánh bóng repo trang web + Umami + Postgres của chương 5–7 để người lạ clone về là chạy được, đưa image trang web lên GHCR, và nộp qua pull request. Làm theo bài "Hướng dẫn dự án cuối" và bài "Nộp qua pull request".
+Đánh bóng repo trang web + Umami + Postgres của chương 5–7 để người lạ clone về là chạy được, đưa image trang web lên GHCR, và nộp qua pull request. Làm theo bài [Hướng dẫn dự án cuối](../../lessons/01-project-guide.md) và bài [Nộp qua pull request](../../lessons/02-review-workflow.md).
 
 ## Yêu cầu
 
-Đủ mọi dòng trong bảng ở mục 1 của bài "Hướng dẫn dự án cuối":
+Đủ mọi dòng trong bảng ở [mục 1 của bài "Hướng dẫn dự án cuối"](../../lessons/01-project-guide.md#1-bài-nộp-cần-có):
 
 - `compose.yaml` chạy 3 service `web`, `umami`, `db`; mọi image có tag cụ thể;
 - `db` có named volume, không mở `ports`;
 - bí mật trong `.env` ngoài Git, có `.env.example`; `.dockerignore` có `.git` và `.env`;
 - healthcheck cho `web`, `umami`, `db`; `umami` chờ `db` bằng `condition: service_healthy`;
-- image trang web có trên GHCR, tag semver, package public, chạy được trên máy Intel/AMD (dùng Mac chip Apple thì build với `--platform linux/amd64`, xem hộp Mac chip Apple ở bài "Phiên bản, digest và pull");
+- image trang web có trên GHCR, tag semver, package public, chạy được trên máy Intel/AMD (dùng Mac chip Apple thì build với `--platform linux/amd64`, xem hộp Mac chip Apple ở bài [Phiên bản, digest và pull](../../../07-registry/lessons/02-versions-and-pull.md#3-pull-trên-một-máy-khác));
 - README đủ 5 mục.
 
-**Điểm cộng (không bắt buộc, không trừ điểm nếu thiếu):** thêm service `hello` từ ứng dụng `hello-go` của chương 3, Dockerfile multi-stage, chạy bằng user không phải root.
+**Điểm cộng (không bắt buộc, không trừ điểm nếu thiếu):** thêm service `hello` từ ứng dụng `hello-go` của [chương 3](../../../03-smaller-images/lessons/01-multi-stage.md#2-chuẩn-bị-ứng-dụng), Dockerfile multi-stage, chạy bằng user không phải root.
 
 ## Nộp bài
 
 1. Làm trên nhánh `final-project`, mở pull request vào `main` của repo bạn.
-2. Nhờ một bạn cùng track review (bài tập "Review dự án của bạn khác"), và trả lời các góp ý.
+2. Nhờ một bạn cùng track review (bài tập [Review dự án của bạn khác](../peer-review/statement.md)), và trả lời các góp ý.
 3. Dán **link pull request** vào ô nộp bài.
 
 Trong mô tả PR, thêm mục **Bằng chứng**:

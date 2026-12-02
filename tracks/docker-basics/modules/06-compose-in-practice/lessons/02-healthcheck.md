@@ -15,7 +15,7 @@ terms: [healthcheck, healthy, start_period, which]
 
 # Healthcheck: chờ đúng lúc database sẵn sàng
 
-Chương 5 thấy Umami gõ cửa Postgres quá sớm, thất bại, rồi nhờ `restart: on-failure` mà thử lại được. Bài này làm đúng cách: **hỏi thăm sức khỏe** Postgres, chỉ khi nó sẵn sàng mới cho Umami khởi động.
+[Chương 5](../../05-compose/lessons/02-umami-postgres.md#4-thứ-tự-khởi-động) thấy Umami gõ cửa Postgres quá sớm, thất bại, rồi nhờ `restart: on-failure` mà thử lại được. Bài này làm đúng cách: **hỏi thăm sức khỏe** Postgres, chỉ khi nó sẵn sàng mới cho Umami khởi động.
 
 ## 1. "Đang chạy" khác "sẵn sàng"
 
@@ -146,7 +146,7 @@ Máy chủ thật dùng đúng ý tưởng này: chỉ gửi người dùng tớ
 | --- | --- |
 | `container my-site-web-1 is unhealthy` | `docker inspect --format "{{json .State.Health}}" my-site-web-1`, đọc `Output` |
 | `dependency failed to start: container my-site-db-1 is unhealthy` | `docker compose logs db`; thường thiếu `POSTGRES_PASSWORD` trong `.env` |
-| Lỗi khác, hoặc chưa hiểu vì sao | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| Lỗi khác, hoặc chưa hiểu vì sao | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#7-hỏi-ở-đâu)) |
 
 ## Tóm tắt
 

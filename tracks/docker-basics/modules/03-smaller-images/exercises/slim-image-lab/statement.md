@@ -1,8 +1,8 @@
-Làm lại hai bài của chương 3 trên máy bạn, rồi áp dụng vào repo trang web của bạn. Đánh dấu từng mục khi xong.
+Làm lại hai bài của [chương 3](../../lessons/01-multi-stage.md) trên máy bạn, rồi áp dụng vào repo trang web của bạn. Đánh dấu từng mục khi xong.
 
 ## Việc cần làm
 
-1. Trong thư mục `hello-go`, build cả hai image theo bài "Multi-stage build" và ghi lại kích thước. Số của bạn có thể khác bài học một chút; quan trọng là thấy chênh lệch nhiều lần.
+1. Trong thư mục `hello-go`, build cả hai image theo bài [Multi-stage build](../../lessons/01-multi-stage.md) và ghi lại kích thước. Số của bạn có thể khác bài học một chút; quan trọng là thấy chênh lệch nhiều lần.
 2. Chạy `hello-go:multi` với `-p 8080:8080`, gọi thử bằng trình duyệt hoặc dòng lệnh:
 
    ```powershell os=windows
@@ -13,8 +13,8 @@ Làm lại hai bài của chương 3 trên máy bạn, rồi áp dụng vào rep
    curl http://localhost:8080
    ```
 
-3. Làm thí nghiệm `.env` ở bài ".dockerignore và user không phải root": trước và sau khi có `.dockerignore`.
-4. Mở repo trang web của bài dự án chương 2, thêm file `.dockerignore`:
+3. Làm thí nghiệm `.env` ở bài [.dockerignore và user không phải root](../../lessons/02-dockerignore-non-root.md#2-thử-một-file-bí-mật-lọt-vào-image): trước và sau khi có `.dockerignore`.
+4. Mở repo trang web của [bài dự án chương 2](../../../02-dockerfile/exercises/dockerize-site/statement.md), thêm file `.dockerignore`:
 
    ```text
    .git

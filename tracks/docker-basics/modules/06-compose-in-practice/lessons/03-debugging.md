@@ -15,7 +15,7 @@ terms: [crash loop, exit code]
 
 # Gỡ lỗi Compose: trùng cổng, sai biến, crash loop
 
-Bài này **cố tình tạo ra** ba lỗi hay gặp để bạn thấy tận mắt, đọc thông báo, rồi sửa. Dùng `compose.yaml` có healthcheck của bài trước.
+Bài này **cố tình tạo ra** ba lỗi hay gặp để bạn thấy tận mắt, đọc thông báo, rồi sửa. Dùng `compose.yaml` có healthcheck của [bài trước](02-healthcheck.md#3-composeyaml-có-healthcheck).
 
 ## 1. Quy trình 4 bước
 
@@ -35,7 +35,7 @@ Khi stack không chạy, đừng sửa lung tung. Đi đúng thứ tự, mỗi l
 | `Up 2 minutes (healthy)` | Chạy và sẵn sàng |
 | `Up 3 minutes (unhealthy)` | Chạy nhưng healthcheck thất bại |
 | `Exited (1) 5 seconds ago` | Đã thoát. Số trong ngoặc là **exit code** (*mã thoát*): `0` là bình thường, khác `0` là lỗi |
-| `Restarting (1) 3 seconds ago` | Thoát rồi chạy lại liên tục: **crash loop** (mục 4) |
+| `Restarting (1) 3 seconds ago` | Thoát rồi chạy lại liên tục: **crash loop** ([mục 4](#4-lỗi-3-crash-loop-vì-sai-mật-khẩu)) |
 
 ## 2. Lỗi 1: trùng cổng
 
@@ -57,9 +57,9 @@ Error response from daemon: failed to set up container networking: driver failed
 docker ps --filter publish=8080
 ```
 
-**Đọc hiểu:** `--filter publish=8080` (*lọc*) chỉ hiện container đang mở cổng 8080: thấy `chiem-cong`. Không thấy gì thì đó là một chương trình trên máy bạn (tab **Cài đặt**, mục 1).
+**Đọc hiểu:** `--filter publish=8080` (*lọc*) chỉ hiện container đang mở cổng 8080: thấy `chiem-cong`. Không thấy gì thì đó là một chương trình trên máy bạn (tab **Chuẩn bị máy**, [mục 1](../../../docs/setup.md#1-chuẩn-bị-chung)).
 
-**Sửa:** tắt thứ đang giữ cổng (`docker rm -f chiem-cong`), hoặc thêm `WEB_PORT=8081` vào `.env` (bài 1) rồi mở `localhost:8081`. Xong thì dọn: `docker rm -f chiem-cong`, bỏ dòng `WEB_PORT`, `docker compose up -d --wait`.
+**Sửa:** tắt thứ đang giữ cổng (`docker rm -f chiem-cong`), hoặc thêm `WEB_PORT=8081` vào `.env` ([bài 1](01-env-files.md)) rồi mở `localhost:8081`. Xong thì dọn: `docker rm -f chiem-cong`, bỏ dòng `WEB_PORT`, `docker compose up -d --wait`.
 
 ## 3. Lỗi 2: thiếu hoặc sai biến môi trường
 
@@ -118,7 +118,7 @@ Khi hỏi đồng nghiệp hay mở issue, người có kinh nghiệm luôn gử
 | Lỗi | Cách sửa |
 | --- | --- |
 | Làm xong các lỗi thử mà stack vẫn không lên | `docker rm -f chiem-cong`; so `.env` với `.env.example`. Không nhớ mật khẩu cũ: `docker compose down -v` rồi `up -d --wait` |
-| Lỗi khác, hoặc chưa hiểu vì sao | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu"), kèm `ps -a` và log **đã che mật khẩu** |
+| Lỗi khác, hoặc chưa hiểu vì sao | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#7-hỏi-ở-đâu)), kèm `ps -a` và log **đã che mật khẩu** |
 
 ## Tóm tắt
 
