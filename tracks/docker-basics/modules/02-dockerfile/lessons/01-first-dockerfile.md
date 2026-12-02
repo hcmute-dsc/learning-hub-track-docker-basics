@@ -137,9 +137,13 @@ docker run -d --name my-site -p 8080:80 my-site:dev
 
 **Đọc hiểu:** giống hệt chương 1, chỉ khác image: `my-site:dev` thay cho `nginx:1.30-alpine`.
 
-Mở <http://localhost:8080>: trang của bạn, có màu xanh của CSS. Kiểm tra bằng dòng lệnh (Windows: `curl.exe`):
+Mở <http://localhost:8080>: trang của bạn, có màu xanh của CSS. Kiểm tra bằng dòng lệnh:
 
-```bash
+```powershell os=windows
+curl.exe http://localhost:8080
+```
+
+```bash os=macos,linux
 curl http://localhost:8080
 ```
 

@@ -53,11 +53,15 @@ Kết quả là một chuỗi dài như `9a1abbb8734c…`: ID của container m�
 
 Mở trình duyệt tới <http://localhost:8080>: trang **Welcome to nginx!**. Hoặc dùng dòng lệnh:
 
-```bash
+```powershell os=windows
+curl.exe http://localhost:8080
+```
+
+```bash os=macos,linux
 curl http://localhost:8080
 ```
 
-Trên Windows PowerShell gõ `curl.exe http://localhost:8080` (chữ `curl` không có `.exe` là một lệnh khác của PowerShell). Thấy dòng `<title>Welcome to nginx!</title>` là đúng.
+`curl` trong PowerShell là một lệnh khác, nên Windows dùng `curl.exe`. Thấy dòng `<title>Welcome to nginx!</title>` là đúng.
 
 ## 3. -p: cổng là "số phòng"
 

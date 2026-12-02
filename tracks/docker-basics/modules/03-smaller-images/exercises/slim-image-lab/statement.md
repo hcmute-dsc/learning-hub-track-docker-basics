@@ -3,7 +3,16 @@ Làm lại hai bài của chương 3 trên máy bạn, rồi áp dụng vào rep
 ## Việc cần làm
 
 1. Trong thư mục `hello-go`, build cả hai image theo bài "Multi-stage build" và ghi lại kích thước. Số của bạn có thể khác bài học một chút; quan trọng là thấy chênh lệch nhiều lần.
-2. Chạy `hello-go:multi` với `-p 8080:8080`, gọi thử bằng trình duyệt hoặc `curl` (Windows: `curl.exe`).
+2. Chạy `hello-go:multi` với `-p 8080:8080`, gọi thử bằng trình duyệt hoặc dòng lệnh:
+
+   ```powershell os=windows
+   curl.exe http://localhost:8080
+   ```
+
+   ```bash os=macos,linux
+   curl http://localhost:8080
+   ```
+
 3. Làm thí nghiệm `.env` ở bài ".dockerignore và user không phải root": trước và sau khi có `.dockerignore`.
 4. Mở repo trang web của bài dự án chương 2, thêm file `.dockerignore`:
 

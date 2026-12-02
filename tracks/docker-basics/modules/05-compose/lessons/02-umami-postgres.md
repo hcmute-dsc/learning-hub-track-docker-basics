@@ -97,9 +97,13 @@ my-site-umami-1   ghcr.io/umami-software/umami:3.5.0   umami     Up 24 seconds  
 my-site-web-1     my-site-web                          web       Up 25 seconds   0.0.0.0:8080->80/tcp
 ```
 
-**Đọc hiểu:** cột `PORTS` của `db` **không có** mũi tên `->`: cổng chỉ mở trong network. Kiểm tra Umami (Windows: `curl.exe`):
+**Đọc hiểu:** cột `PORTS` của `db` **không có** mũi tên `->`: cổng chỉ mở trong network. Kiểm tra Umami:
 
-```bash
+```powershell os=windows
+curl.exe http://localhost:3000/api/heartbeat
+```
+
+```bash os=macos,linux
 curl http://localhost:3000/api/heartbeat
 ```
 

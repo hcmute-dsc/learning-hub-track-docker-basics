@@ -2,7 +2,7 @@ Làm các bước dưới đây **một lần**, trước bài học đầu tiê
 
 ## 1. Chuẩn bị chung
 
-**Terminal.** Trên Windows, track này dùng **PowerShell** (mở Start, gõ "PowerShell"). macOS và Linux dùng **Terminal**. Lệnh nào khác nhau giữa hai loại, bài học sẽ ghi cả hai.
+**Terminal.** Trên Windows, track này dùng **PowerShell** (mở Start, gõ "PowerShell"). macOS và Linux dùng **Terminal**. Lệnh nào khác nhau giữa hai loại, bài học hiện thành các tab **Windows / macOS / Linux**: chọn tab đúng máy bạn rồi chép lệnh.
 
 Trên Windows, **đừng dùng Git Bash** để gõ lệnh Docker. Git Bash tự đổi các đường dẫn bắt đầu bằng `/` (như `/usr/share/nginx/html`) thành đường dẫn Windows (`C:/Program Files/Git/usr/share/...`), làm lệnh báo `No such file or directory`.
 
