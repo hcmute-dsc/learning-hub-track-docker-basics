@@ -2,7 +2,7 @@
 uid: d72fb58b-0094-43c1-8758-1afbb01fdb31
 slug: compose-basics
 title: "compose.yaml đầu tiên"
-estimatedMinutes: 15
+estimatedMinutes: 30
 objectives:
   - "Giải thích Docker Compose làm thay bạn những việc gì"
   - "Đọc và viết compose.yaml có một service build từ Dockerfile"

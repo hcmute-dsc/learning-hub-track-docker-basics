@@ -4,7 +4,7 @@ title: "Kiểm tra: Docker Compose"
 type: quiz
 difficulty: medium
 lesson: umami-postgres
-estimatedMinutes: 8
+estimatedMinutes: 10
 authors: [github:TienNHM]
 spec:
   passScore: 0.75

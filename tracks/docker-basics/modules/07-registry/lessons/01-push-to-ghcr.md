@@ -2,7 +2,7 @@
 uid: 6dda5653-90ab-4b79-be5f-91023e762ff7
 slug: push-to-ghcr
 title: "Push image lên GHCR"
-estimatedMinutes: 18
+estimatedMinutes: 25
 objectives:
   - "Đặt tên image đúng dạng registry/namespace/tên:tag"
   - "Tạo Personal Access Token với quyền tối thiểu và đăng nhập ghcr.io mà không để lộ token"

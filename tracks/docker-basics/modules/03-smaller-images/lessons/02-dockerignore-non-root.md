@@ -2,7 +2,7 @@
 uid: e6195c67-da94-457b-a1f6-84862dfdaa09
 slug: dockerignore-non-root
 title: ".dockerignore và user không phải root"
-estimatedMinutes: 10
+estimatedMinutes: 25
 objectives:
   - "Giải thích build context được gửi cho Docker thế nào và vì sao cần .dockerignore"
   - "Viết .dockerignore để không lọt file bí mật như .env vào image"

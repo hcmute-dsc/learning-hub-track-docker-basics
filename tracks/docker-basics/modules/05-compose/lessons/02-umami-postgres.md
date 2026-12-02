@@ -2,7 +2,7 @@
 uid: e4abb2a9-31c9-4e93-9a0b-a3c204571764
 slug: umami-postgres
 title: "Trang web + Umami + Postgres"
-estimatedMinutes: 18
+estimatedMinutes: 30
 objectives:
   - "Chạy ba service cùng nhau: trang web, Umami và Postgres"
   - "Thấy các service gọi nhau bằng tên service, và volume giữ dữ liệu qua down/up"

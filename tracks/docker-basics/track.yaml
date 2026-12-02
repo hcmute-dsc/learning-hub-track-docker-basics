@@ -9,7 +9,7 @@ title: "Docker và Compose cơ bản"
 summary: "Từ con số 0 tới chạy một ứng dụng nhiều service: image và container, Dockerfile, volume, Docker Compose, rồi đưa image lên GHCR. Không cần biết GitHub Actions; muốn học cả hai trong một dự án thì chọn [GitHub Actions và Docker](/tracks/actions-docker). Học xong thì học tiếp [Docker nâng cao](/tracks/docker-intermediate)."
 language: vi
 level: beginner
-estimatedHours: 8
+estimatedHours: 15
 tags: [docker, docker-compose, container, devops, ghcr]
 outcomes:
   - "Giải thích được image, container, layer, volume và network là gì, và container khác máy ảo ở đâu"

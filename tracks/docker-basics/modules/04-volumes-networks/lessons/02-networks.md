@@ -2,7 +2,7 @@
 uid: c8c0cee1-2c2b-4a4e-807d-9ac3ae6175de
 slug: networks
 title: "Network: container gọi nhau bằng tên"
-estimatedMinutes: 12
+estimatedMinutes: 25
 objectives:
   - "Tạo network riêng và cho container gọi nhau bằng tên"
   - "Giải thích DNS nội bộ của Docker làm gì"
@@ -62,7 +62,7 @@ docker run --rm --network lab -e PGPASSWORD=matkhau postgres:18-alpine psql -h d
 Xem DNS trả lời gì (dùng image `alpine` nhỏ, lệnh `getent hosts` hỏi địa chỉ của một tên):
 
 ```bash
-docker run --rm --network lab alpine:3.22 getent hosts db
+docker run --rm --network lab alpine:3.24 getent hosts db
 ```
 
 ```text
@@ -76,7 +76,7 @@ IP của bạn có thể khác. Đó chính là lý do ta dùng tên.
 Thử từ một container **không** gắn vào `lab`:
 
 ```bash
-docker run --rm alpine:3.22 sh -c 'getent hosts db || echo khong-tim-thay-db'
+docker run --rm alpine:3.24 sh -c 'getent hosts db || echo khong-tim-thay-db'
 ```
 
 ```text

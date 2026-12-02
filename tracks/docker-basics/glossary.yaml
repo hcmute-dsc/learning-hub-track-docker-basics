@@ -258,7 +258,7 @@
 - term: stage
   literal: giai đoạn
   meaning: Một phần của Dockerfile bắt đầu bằng FROM. Đặt tên bằng AS để giai đoạn sau chép file từ nó.
-  example: FROM golang:1.25-alpine AS build
+  example: FROM golang:1.27-alpine AS build
   see: [multi-stage build]
 
 - term: compile

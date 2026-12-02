@@ -2,7 +2,7 @@
 uid: a8b14901-2206-4f9e-8c0d-8ff33c20c67c
 slug: multi-stage
 title: "Multi-stage build: bỏ bộ đồ nghề lại phía sau"
-estimatedMinutes: 15
+estimatedMinutes: 35
 objectives:
   - "Phân biệt việc cần lúc build và việc cần lúc chạy"
   - "Viết Dockerfile hai stage: build bằng golang, chạy bằng alpine"
@@ -39,7 +39,7 @@ Tạo thư mục mới `hello-go` (ngoài thư mục `my-site`), với hai file.
 ```text
 module hello
 
-go 1.25
+go 1.27
 ```
 
 `main.go`:
@@ -73,7 +73,7 @@ func main() {
 Tạo file `Dockerfile.single`:
 
 ```dockerfile
-FROM golang:1.25-alpine
+FROM golang:1.27-alpine
 WORKDIR /src
 COPY . .
 RUN go build -o /hello .
@@ -83,7 +83,7 @@ CMD ["/hello"]
 
 **Đọc hiểu:**
 
-- `FROM golang:1.25-alpine`: image nền có sẵn **bộ công cụ Go** bản 1.25.
+- `FROM golang:1.27-alpine`: image nền có sẵn **bộ công cụ Go** bản 1.27.
 - `WORKDIR /src`, `COPY . .`: vào thư mục `/src`, chép mã nguồn vào (chương 2).
 - `RUN go build -o /hello .`: **biên dịch** lúc build; `-o` = *output*, ghi file chương trình ra `/hello`.
 - `CMD ["/hello"]` (*command*, lệnh): lệnh **mặc định chạy khi container khởi động**. `RUN` chạy **lúc build**; `CMD` chạy **lúc container chạy**. Trang nginx ở chương 2 không cần `CMD` vì image nginx đã có sẵn.
@@ -100,14 +100,14 @@ Tạo file `Dockerfile`:
 
 ```dockerfile
 # ---- Stage 1: build (có đủ bộ công cụ Go) ----
-FROM golang:1.25-alpine AS build
+FROM golang:1.27-alpine AS build
 WORKDIR /src
 COPY go.mod ./
 COPY *.go ./
 RUN CGO_ENABLED=0 go build -o /out/hello .
 
 # ---- Stage 2: chạy (chỉ có file đã build) ----
-FROM alpine:3.22
+FROM alpine:3.24
 RUN adduser -D -u 10001 app
 COPY --from=build /out/hello /usr/local/bin/hello
 USER app
@@ -118,17 +118,17 @@ CMD ["hello"]
 **Đọc hiểu:**
 
 - Dockerfile có **hai dòng `FROM`**, tức hai **stage** (*giai đoạn*). Đây là **multi-stage build** (*build nhiều giai đoạn*).
-- `FROM golang:1.25-alpine AS build`: stage 1 đặt tên là `build` bằng `AS`.
+- `FROM golang:1.27-alpine AS build`: stage 1 đặt tên là `build` bằng `AS`.
 - `COPY go.mod ./` rồi `COPY *.go ./`: chỉ chép đúng file cần để build (`*.go` là mọi file đuôi `.go`).
 - `RUN CGO_ENABLED=0 go build …`: biên dịch. `CGO_ENABLED=0` bảo Go tạo file **tự chứa đủ mọi thứ**, chạy được cả trên Alpine trơn.
-- `FROM alpine:3.22`: stage 2 **bắt đầu lại từ đầu** với một image sạch, khoảng 8 MB, không có Go.
+- `FROM alpine:3.24`: stage 2 **bắt đầu lại từ đầu** với một image sạch, khoảng 8 MB, không có Go.
 - `COPY --from=build /out/hello /usr/local/bin/hello`: chép **chỉ một file** từ stage `build` sang, không phải từ máy bạn.
 - `RUN adduser ...` và `USER app`: chạy chương trình bằng một user thường, bài sau giải thích.
 - `CMD ["hello"]`: chạy chương trình (nằm trong `/usr/local/bin`, nên gọi tên là đủ).
 
 **Image cuối cùng chỉ gồm những gì của stage cuối.** Toàn bộ stage `build`, với bộ công cụ Go vài trăm MB, bị **bỏ lại** sau khi build xong.
 
-![Sơ đồ multi-stage build. Khung bên trái là stage 1 build từ golang:1.25-alpine, chứa bộ công cụ Go, thư viện chuẩn, mã nguồn và trình biên dịch, tạo ra file hello; cả stage này bị bỏ lại, khoảng 448 MB. Mũi tên COPY --from=build chỉ mang file hello sang khung bên phải là stage 2 từ alpine:3.22, chạy bằng USER app; image cuối khoảng 25 MB.](../../../assets/multi-stage.png)
+![Sơ đồ multi-stage build. Khung bên trái là stage 1 build từ golang:1.27-alpine, chứa bộ công cụ Go, thư viện chuẩn, mã nguồn và trình biên dịch, tạo ra file hello; cả stage này bị bỏ lại, khoảng 448 MB. Mũi tên COPY --from=build chỉ mang file hello sang khung bên phải là stage 2 từ alpine:3.24, chạy bằng USER app; image cuối khoảng 25 MB.](../../../assets/multi-stage.png)
 
 Build:
 
@@ -206,7 +206,7 @@ Học tiếp ở track [Docker nâng cao](https://learn.hcmute-dsc.io.vn/tracks/
 | Lỗi | Cách sửa |
 | --- | --- |
 | `"/out/hello": not found` khi build | So đường dẫn `-o` ở stage 1 với `COPY --from=build` ở stage 2 |
-| `go: go.mod requires go >= …` | Dùng đúng `go 1.25` trong `go.mod` và `golang:1.25-alpine` |
+| `go: go.mod requires go >= …` | Dùng đúng `go 1.27` trong `go.mod` và `golang:1.27-alpine` |
 | `exec /usr/local/bin/hello: no such file or directory` khi chạy | Giữ `CGO_ENABLED=0` ở stage build, build lại |
 | Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
 

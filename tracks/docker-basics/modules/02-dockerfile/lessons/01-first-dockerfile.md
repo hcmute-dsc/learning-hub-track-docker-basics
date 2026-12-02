@@ -2,7 +2,7 @@
 uid: 302f5df0-490d-4b09-a42e-406f10ba6c71
 slug: first-dockerfile
 title: "Dockerfile đầu tiên: đóng gói một trang web"
-estimatedMinutes: 15
+estimatedMinutes: 30
 objectives:
   - "Chuẩn bị một trang web tĩnh nhỏ (hoặc dùng portfolio của bạn)"
   - "Viết Dockerfile với FROM, COPY, EXPOSE và hiểu từng dòng"

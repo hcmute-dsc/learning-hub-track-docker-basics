@@ -2,7 +2,7 @@
 uid: 9abb432b-faeb-46e8-8055-c7c3069cc6a9
 slug: review-workflow
 title: "Nộp qua pull request và review bài của bạn khác"
-estimatedMinutes: 8
+estimatedMinutes: 10
 objectives:
   - "Nộp dự án bằng pull request, như khi làm nhóm"
   - "Review repo Docker của một bạn khác theo một danh sách kiểm tra"

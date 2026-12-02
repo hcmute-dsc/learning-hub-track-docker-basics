@@ -4,7 +4,7 @@ title: "Thực hành: trang web, Umami và Postgres trên máy"
 type: self_check
 difficulty: medium
 lesson: umami-postgres
-estimatedMinutes: 20
+estimatedMinutes: 30
 prerequisites:
   - docker-basics/dockerfile/dockerize-site
 authors: [github:TienNHM]

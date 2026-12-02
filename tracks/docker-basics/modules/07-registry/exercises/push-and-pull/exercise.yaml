@@ -4,7 +4,7 @@ title: "Thực hành: push lên GHCR, pull trên máy khác"
 type: self_check
 difficulty: medium
 lesson: versions-and-pull
-estimatedMinutes: 20
+estimatedMinutes: 30
 prerequisites:
   - docker-basics/dockerfile/dockerize-site
 authors: [github:TienNHM]

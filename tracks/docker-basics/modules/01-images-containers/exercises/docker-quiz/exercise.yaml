@@ -4,7 +4,7 @@ title: "Kiểm tra: image và container"
 type: quiz
 difficulty: easy
 lesson: container-lifecycle
-estimatedMinutes: 8
+estimatedMinutes: 10
 authors: [github:TienNHM]
 spec:
   passScore: 0.75
