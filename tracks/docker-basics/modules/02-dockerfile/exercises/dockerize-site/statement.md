@@ -1,4 +1,4 @@
-Đóng gói trang web của bạn (portfolio, hoặc bộ khởi đầu `site/` ở bài "Dockerfile đầu tiên") thành một image Docker, và viết README để người khác làm lại được.
+Đóng gói trang web của bạn (portfolio, hoặc bộ khởi đầu `site/` ở bài [Dockerfile đầu tiên](../../lessons/01-first-dockerfile.md#1-chuẩn-bị-trang-web)) thành một image Docker, và viết README để người khác làm lại được.
 
 Bài chỉ cần những gì chương 1–2 đã dạy: `FROM`, `COPY`, `EXPOSE`, `docker build`, `docker run`, `docker tag`.
 

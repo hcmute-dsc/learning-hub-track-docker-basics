@@ -15,7 +15,7 @@ terms: [GHCR, Docker Hub, namespace, PAT, login, push]
 
 # Push image lên GHCR
 
-Image `my-site` đang chỉ nằm trên máy bạn. Đưa lên **registry** (chương 1) thì máy nào cũng `docker pull` về chạy được, đúng bản bạn đã thử.
+Image `my-site` đang chỉ nằm trên máy bạn. Đưa lên **registry** ([chương 1](../../01-images-containers/lessons/01-why-docker.md#2-ba-khái-niệm-image-container-registry)) thì máy nào cũng `docker pull` về chạy được, đúng bản bạn đã thử.
 
 **GHCR** (*GitHub Container Registry*, kho container của GitHub) ở địa chỉ `ghcr.io`, dùng tài khoản GitHub bạn đã có. Push cần đăng nhập; pull một image public thì không.
 
@@ -84,7 +84,7 @@ Login Succeeded
 docker push ghcr.io/ten-ban/my-site:1.0.0
 ```
 
-**Đọc hiểu:** `push` (*đẩy*) tải image lên registry **từng layer một** (chương 2): mỗi dòng là một layer, lần đầu đều `Pushed`. Dòng cuối có `digest: sha256:…` (bài sau). Thêm tag `latest` cho cùng image rồi push:
+**Đọc hiểu:** `push` (*đẩy*) tải image lên registry **từng layer một** ([chương 2](../../02-dockerfile/lessons/02-layers-cache.md)): mỗi dòng là một layer, lần đầu đều `Pushed`. Dòng cuối có `digest: sha256:…` ([bài sau](02-versions-and-pull.md)). Thêm tag `latest` cho cùng image rồi push:
 
 ```bash
 docker tag ghcr.io/ten-ban/my-site:1.0.0 ghcr.io/ten-ban/my-site:latest
@@ -93,7 +93,7 @@ docker push ghcr.io/ten-ban/my-site:latest
 
 Lần này mọi dòng là `Layer already exists`: registry đã có các layer, chỉ ghi thêm nhãn `latest`. Bản sửa sau cũng chỉ tải lên layer thay đổi.
 
-Dùng Mac chip Apple (M1, M2…)? Bài sau có hộp nhỏ chỉ cách build cho máy Intel/AMD của mentor.
+Dùng Mac chip Apple (M1, M2…)? [Bài sau](02-versions-and-pull.md#3-pull-trên-một-máy-khác) có hộp nhỏ chỉ cách build cho máy Intel/AMD của mentor.
 
 ## 6. Xem và đổi visibility
 
@@ -104,7 +104,7 @@ Mở `https://github.com/ten-ban?tab=packages`: thấy package `my-site`. Image 
 | Ai pull được | Mọi người, không cần đăng nhập | Chỉ người có quyền, phải `docker login` |
 | Dùng khi | Dự án mở, bài nộp cho mentor | Dự án công ty |
 
-Để mentor pull được: mở package → **Package settings** → **Change visibility** → **Public**. Trước khi đổi, nhớ chương 3: image **không** được chứa `.env` hay bí mật nào.
+Để mentor pull được: mở package → **Package settings** → **Change visibility** → **Public**. Trước khi đổi, nhớ [chương 3](../../03-smaller-images/lessons/02-dockerignore-non-root.md): image **không** được chứa `.env` hay bí mật nào.
 
 ## 7. Docker Hub thì sao?
 
@@ -127,7 +127,7 @@ Mở `https://github.com/ten-ban?tab=packages`: thấy package `my-site`. Image 
 | `repository name must be lowercase` | Viết thường toàn bộ tên image |
 | `denied: permission_denied` hoặc `unauthorized` | Token sai, hết hạn hoặc thiếu `write:packages`: tạo token mới, `docker login` lại |
 | `denied: requested access to the resource is denied` | Namespace không phải tên GitHub của bạn, hoặc tên thiếu `ghcr.io/` |
-| Lỗi khác, hoặc chưa hiểu vì sao | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu"). **Che token** trước khi gửi |
+| Lỗi khác, hoặc chưa hiểu vì sao | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#7-hỏi-ở-đâu)). **Che token** trước khi gửi |
 
 ## Tóm tắt
 

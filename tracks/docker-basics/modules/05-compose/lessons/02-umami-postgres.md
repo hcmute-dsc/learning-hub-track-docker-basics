@@ -61,14 +61,14 @@ volumes:
   umami-db:
 ```
 
-**Mật khẩu đang nằm thẳng trong file**: chỉ chấp nhận được khi học trên máy, với mật khẩu giả. Chương 6 chuyển chúng ra file `.env` ngoài Git.
+**Mật khẩu đang nằm thẳng trong file**: chỉ chấp nhận được khi học trên máy, với mật khẩu giả. [Chương 6](../../06-compose-in-practice/lessons/01-env-files.md) chuyển chúng ra file `.env` ngoài Git.
 
 ## 2. Đọc hiểu
 
 **`umami`:**
 
 - `image`: image có sẵn trên registry GHCR, tag phiên bản cụ thể.
-- `environment`: như nhiều `-e`. `DATABASE_URL` có dạng `postgresql://<user>:<mật khẩu>@<máy>:<cổng>/<database>`. **Máy là `db`**, tên service, không phải `localhost` (chương 4: `localhost` trong container là chính nó). `APP_SECRET` là chuỗi bí mật Umami dùng để ký phiên đăng nhập.
+- `environment`: như nhiều `-e`. `DATABASE_URL` có dạng `postgresql://<user>:<mật khẩu>@<máy>:<cổng>/<database>`. **Máy là `db`**, tên service, không phải `localhost` ([chương 4](../../04-volumes-networks/lessons/02-networks.md#5-localhost-trong-container-là-chính-nó): `localhost` trong container là chính nó). `APP_SECRET` là chuỗi bí mật Umami dùng để ký phiên đăng nhập.
 - `depends_on: [db]` (*phụ thuộc vào*): khởi động `db` **trước** `umami`.
 - `restart: on-failure`: một **restart policy** (*chính sách khởi động lại*): container thoát vì lỗi thì Docker tự chạy lại nó.
 
@@ -76,7 +76,7 @@ volumes:
 
 - `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`: lần đầu khởi tạo, Postgres tạo database và user này. Phải **khớp** với `DATABASE_URL`.
 - **Không có `ports`**: chỉ Umami cần gọi nó, qua network nội bộ.
-- `volumes`: gắn named volume vào thư mục dữ liệu, như `-v` ở chương 4. Khối `volumes:` cuối file khai báo volume đó; tên thật là `my-site_umami-db`.
+- `volumes`: gắn named volume vào thư mục dữ liệu, như `-v` ở [chương 4](../../04-volumes-networks/lessons/01-volumes.md). Khối `volumes:` cuối file khai báo volume đó; tên thật là `my-site_umami-db`.
 
 ## 3. Chạy
 
@@ -115,7 +115,7 @@ curl http://localhost:3000/api/heartbeat
 
 ## 4. Thứ tự khởi động
 
-`docker compose logs umami` rất có thể có một dòng `Can't reach database server`, rồi sau đó `Database connection successful`. Lý do: `depends_on` dạng ngắn chỉ chờ **container** `db` chạy, không chờ Postgres **sẵn sàng nhận kết nối**; Umami gõ cửa quá sớm, thoát vì lỗi, rồi `restart: on-failure` chạy lại nó và lần sau thành công. Chạy được nhưng chưa đẹp; chương 6 dùng `healthcheck` để Umami chờ đúng lúc.
+`docker compose logs umami` rất có thể có một dòng `Can't reach database server`, rồi sau đó `Database connection successful`. Lý do: `depends_on` dạng ngắn chỉ chờ **container** `db` chạy, không chờ Postgres **sẵn sàng nhận kết nối**; Umami gõ cửa quá sớm, thoát vì lỗi, rồi `restart: on-failure` chạy lại nó và lần sau thành công. Chạy được nhưng chưa đẹp; [chương 6](../../06-compose-in-practice/lessons/02-healthcheck.md) dùng `healthcheck` để Umami chờ đúng lúc.
 
 ## 5. Gọi nhau bằng tên service
 
@@ -169,7 +169,7 @@ docker compose up -d
 | `umami` ở trạng thái `Restarting` mãi | `docker compose logs umami`; so `DATABASE_URL` với service `db` |
 | `password authentication failed for user "umami"` | Mật khẩu đổi sau khi volume đã tạo: đặt lại mật khẩu cũ, hoặc `docker compose down -v` rồi `up -d` |
 | `port is already allocated` cho 3000 hoặc 8080 | Đổi số bên trái trong `ports`, ví dụ `"3001:3000"` |
-| Lỗi khác, hoặc chưa hiểu vì sao | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| Lỗi khác, hoặc chưa hiểu vì sao | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#7-hỏi-ở-đâu)) |
 
 ## Tóm tắt
 

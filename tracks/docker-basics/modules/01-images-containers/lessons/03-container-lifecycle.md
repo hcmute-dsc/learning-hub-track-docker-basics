@@ -15,7 +15,7 @@ terms: [logs, exec, interactive, inspect, environment variable, stop, rm]
 
 # Vòng đời container: xem log, vào trong, dừng, xóa
 
-Bài trước để lại container `web` đang chạy. Bài này đi qua **mọi trạng thái** của nó, từ lúc tạo tới lúc xóa.
+[Bài trước](02-first-container.md) để lại container `web` đang chạy. Bài này đi qua **mọi trạng thái** của nó, từ lúc tạo tới lúc xóa.
 
 ## 1. Vòng đời container
 
@@ -74,7 +74,7 @@ index.html
 **Đọc hiểu:**
 
 - `exec` = *execute*, thực thi: chạy **thêm** một lệnh bên trong container **đang chạy**.
-- `ls /usr/share/nginx/html` liệt kê thư mục nginx phục vụ. `index.html` là trang "Welcome to nginx!". Chương 2 sẽ thay file này bằng trang của bạn.
+- `ls /usr/share/nginx/html` liệt kê thư mục nginx phục vụ. `index.html` là trang "Welcome to nginx!". [Chương 2](../../02-dockerfile/lessons/01-first-dockerfile.md) sẽ thay file này bằng trang của bạn.
 
 Muốn mở hẳn một shell để đi lại bên trong:
 
@@ -95,13 +95,13 @@ ps
 exit
 ```
 
-**Đọc hiểu:** `cat /etc/os-release` cho thấy đây là Alpine Linux, dù máy bạn là Windows hay macOS. `ps` chỉ thấy vài tiến trình nginx và shell của bạn: đó là sự **cách ly** ở bài 1. `exit` ra khỏi shell; container **vẫn chạy**.
+**Đọc hiểu:** `cat /etc/os-release` cho thấy đây là Alpine Linux, dù máy bạn là Windows hay macOS. `ps` chỉ thấy vài tiến trình nginx và shell của bạn: đó là sự **cách ly** ở [bài 1](01-why-docker.md#4-container-không-phải-máy-ảo). `exit` ra khỏi shell; container **vẫn chạy**.
 
 Muốn xem **mọi thông tin** Docker biết về container (trạng thái, cổng, địa chỉ IP…), dùng lệnh inspect (*xem xét kỹ*): `docker inspect web`. Kết quả là một khối JSON dài; bây giờ chỉ cần biết có lệnh này.
 
 ## 4. Biến môi trường: -e
 
-Nhiều image đọc cấu hình từ **biến môi trường** (*environment variable*): các cặp `TÊN=giá trị` đưa vào tiến trình lúc chạy. Image không đổi, chỉ cấu hình đổi. Ví dụ Postgres đọc mật khẩu từ `POSTGRES_PASSWORD` (chương 4).
+Nhiều image đọc cấu hình từ **biến môi trường** (*environment variable*): các cặp `TÊN=giá trị` đưa vào tiến trình lúc chạy. Image không đổi, chỉ cấu hình đổi. Ví dụ Postgres đọc mật khẩu từ `POSTGRES_PASSWORD` ([chương 4](../../04-volumes-networks/lessons/01-volumes.md)).
 
 ```bash
 docker run --rm -e TEN=An alpine:3.24 sh -c 'echo Xin chao $TEN'
@@ -122,7 +122,7 @@ Xin chao An
 
 ## 5. Dừng, chạy lại, xóa
 
-Đi lại đúng sơ đồ ở mục 1:
+Đi lại đúng sơ đồ ở [mục 1](#1-vòng-đời-container):
 
 ```bash
 docker stop web
@@ -148,7 +148,7 @@ docker rm web
 
 hoặc gộp: `docker rm -f web`.
 
-**Đọc hiểu:** `rm` = *remove*, xóa container. `-f` = *force*, ép: dừng rồi xóa luôn. Xóa container là xóa luôn mọi file được tạo **bên trong** nó. Chương 4 học cách giữ dữ liệu bằng volume.
+**Đọc hiểu:** `rm` = *remove*, xóa container. `-f` = *force*, ép: dừng rồi xóa luôn. Xóa container là xóa luôn mọi file được tạo **bên trong** nó. [Chương 4](../../04-volumes-networks/lessons/01-volumes.md) học cách giữ dữ liệu bằng volume.
 
 Xóa image không dùng nữa: `docker image rm alpine:3.24`. Image còn container dùng (kể cả container đã dừng) thì phải xóa container trước.
 
@@ -157,7 +157,7 @@ Xóa image không dùng nữa: `docker image rm alpine:3.24`. Image còn contain
 | Sai lầm | Thật ra |
 | --- | --- |
 | Gõ `docker run` để "mở lại" container đã dừng | `run` luôn tạo container **mới**. Mở lại container cũ thì dùng `start` |
-| Sửa file trong container bằng `exec` rồi nghĩ là đã lưu | Sửa đó mất khi `rm`, image không đổi. Muốn đổi lâu dài thì sửa Dockerfile (chương 2) |
+| Sửa file trong container bằng `exec` rồi nghĩ là đã lưu | Sửa đó mất khi `rm`, image không đổi. Muốn đổi lâu dài thì sửa Dockerfile ([chương 2](../../02-dockerfile/lessons/01-first-dockerfile.md)) |
 | `Ctrl+C` khi đang `logs -f` làm dừng container | Không. `Ctrl+C` chỉ thôi theo dõi log |
 
 ## 7. Ngoài thực tế
@@ -171,7 +171,7 @@ Khi một dịch vụ có sự cố, người trực thường làm đúng thứ
 | `container is running: stop the container before removing` | `docker stop` trước, hoặc `docker rm -f` |
 | `No such container: web` | Gõ sai tên hoặc container đã bị xóa; `docker ps -a` xem tên đúng |
 | `exec: "bash": executable file not found` | Image Alpine không có `bash`, dùng `sh` |
-| Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#7-hỏi-ở-đâu)) |
 
 ## Tóm tắt
 

@@ -15,11 +15,11 @@ terms: [.dockerignore, root, USER]
 
 # .dockerignore và user không phải root
 
-Bài trước làm image **nhỏ**. Bài này làm image **sạch**: không chứa file không nên có. Cuối bài có thêm một thói quen tốt: không chạy bằng quyền cao nhất.
+[Bài trước](01-multi-stage.md) làm image **nhỏ**. Bài này làm image **sạch**: không chứa file không nên có. Cuối bài có thêm một thói quen tốt: không chạy bằng quyền cao nhất.
 
 ## 1. Build context được gửi đi thế nào
 
-Nhớ lại chương 2: dấu `.` trong `docker build -t … .` là **build context**. Trước khi build, lệnh `docker` **gói toàn bộ thư mục đó** gửi cho Docker daemon (chương 1). `COPY` chỉ lấy được file trong gói này.
+Nhớ lại [chương 2](../../02-dockerfile/lessons/01-first-dockerfile.md#4-build): dấu `.` trong `docker build -t … .` là **build context**. Trước khi build, lệnh `docker` **gói toàn bộ thư mục đó** gửi cho Docker daemon ([chương 1](../../01-images-containers/lessons/01-why-docker.md#4-container-không-phải-máy-ảo)). `COPY` chỉ lấy được file trong gói này.
 
 ```mermaid
 flowchart LR
@@ -39,9 +39,9 @@ echo "DB_PASSWORD=bi-mat" > .env
 echo "# Ghi chú" > NOTES.md
 ```
 
-**Đọc hiểu:** `echo "…" > tên-file` ghi một dòng chữ vào file (tạo mới nếu chưa có). `.env` giả làm file mật khẩu (chương 6 dùng thật). Lệnh chạy được cả trên PowerShell lẫn bash, vì ở đây chỉ cần file **có mặt**.
+**Đọc hiểu:** `echo "…" > tên-file` ghi một dòng chữ vào file (tạo mới nếu chưa có). `.env` giả làm file mật khẩu ([chương 6](../../06-compose-in-practice/lessons/01-env-files.md) dùng thật). Lệnh chạy được cả trên PowerShell lẫn bash, vì ở đây chỉ cần file **có mặt**.
 
-`Dockerfile.single` ở bài trước dùng `COPY . .`. Build lại rồi xem trong image có gì:
+`Dockerfile.single` ở [bài trước](01-multi-stage.md#3-cách-thứ-nhất-một-stage) dùng `COPY . .`. Build lại rồi xem trong image có gì:
 
 ```bash
 docker build -f Dockerfile.single -t hello-go:single .
@@ -59,7 +59,7 @@ go.mod
 main.go
 ```
 
-**Đọc hiểu:** `ls -a` (*all*) liệt kê cả file ẩn bắt đầu bằng dấu chấm. File `.env` có mật khẩu đã nằm trong image. Ai pull được image này (ví dụ từ registry public ở chương 7) là đọc được mật khẩu.
+**Đọc hiểu:** `ls -a` (*all*) liệt kê cả file ẩn bắt đầu bằng dấu chấm. File `.env` có mật khẩu đã nằm trong image. Ai pull được image này (ví dụ từ registry public ở [chương 7](../../07-registry/lessons/01-push-to-ghcr.md)) là đọc được mật khẩu.
 
 ## 3. .dockerignore
 
@@ -101,13 +101,13 @@ main.go
 
 Sạch. `.dockerignore` giúp **an toàn** (file bí mật không lọt vào image), **build nhanh hơn** (gói gửi đi nhỏ) và **giữ cache** (sửa `README.md` không làm `COPY . .` chạy lại).
 
-Trang web ở chương 2 dùng `COPY site/ …` nên đã an toàn sẵn. Vẫn nên có `.dockerignore` bỏ `.git` và `.env`, phòng khi có người đổi thành `COPY . …`.
+Trang web ở [chương 2](../../02-dockerfile/lessons/01-first-dockerfile.md) dùng `COPY site/ …` nên đã an toàn sẵn. Vẫn nên có `.dockerignore` bỏ `.git` và `.env`, phòng khi có người đổi thành `COPY . …`.
 
 ## 4. Thói quen tốt: không chạy bằng root
 
 Trên Linux, **root** (*gốc*) là tài khoản quản trị, làm được **mọi thứ**. **Mặc định, tiến trình trong container chạy bằng root.** Nếu ứng dụng bị tấn công, chạy bằng một user thường giúp kẻ xấu làm được ít việc hơn.
 
-Dockerfile multi-stage ở bài trước đã có sẵn hai dòng:
+Dockerfile multi-stage ở [bài trước](01-multi-stage.md#4-cách-thứ-hai-multi-stage-build) đã có sẵn hai dòng:
 
 ```dockerfile
 RUN adduser -D -u 10001 app
@@ -131,7 +131,7 @@ root
 app
 ```
 
-Image một stage chạy bằng `root`, image multi-stage chạy bằng `app`. Ứng dụng vẫn chạy bình thường. Với trang nginx ở chương 2 thì cứ để nguyên, không cần thêm `USER`.
+Image một stage chạy bằng `root`, image multi-stage chạy bằng `app`. Ứng dụng vẫn chạy bình thường. Với trang nginx ở [chương 2](../../02-dockerfile/lessons/01-first-dockerfile.md) thì cứ để nguyên, không cần thêm `USER`.
 
 ## 5. Sai lầm thường gặp
 
@@ -154,7 +154,7 @@ Học tiếp ở track [Docker nâng cao](https://learn.hcmute-dsc.io.vn/tracks/
 | `COPY` báo `not found` sau khi thêm `.dockerignore` | Bạn lỡ bỏ qua chính file cần chép; xem lại các mẫu, nhất là mẫu có `*` |
 | `/src` không có `.env` ngay cả khi chưa có `.dockerignore` | Tạo `.env` trong đúng thư mục `hello-go` và build bằng `-f Dockerfile.single` |
 | `unable to find user app` | Đưa `USER app` xuống sau `RUN adduser` |
-| Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#7-hỏi-ở-đâu)) |
 
 ## Tóm tắt
 

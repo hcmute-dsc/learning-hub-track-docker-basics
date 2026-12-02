@@ -15,7 +15,7 @@ terms: [semver, digest, visibility]
 
 # Phiên bản, digest và pull trên máy khác
 
-Bài trước push `ghcr.io/ten-ban/my-site:1.0.0`. Bài này trả lời: lần sau sửa trang thì đặt tag gì, và người khác pull về chạy thế nào?
+[Bài trước](01-push-to-ghcr.md) push `ghcr.io/ten-ban/my-site:1.0.0`. Bài này trả lời: lần sau sửa trang thì đặt tag gì, và người khác pull về chạy thế nào?
 
 ## 1. Semver: ba con số có nghĩa
 
@@ -51,7 +51,7 @@ Khi push `1.1.1`, nhãn `latest` được **dời** sang image mới; `1.1.0` th
 
 ## 3. Pull trên một máy khác
 
-Chọn **một** cách: máy của bạn cùng nhóm, **GitHub Codespaces** (tab **Cài đặt**, mục 5), hoặc giả lập trên chính máy bạn:
+Chọn **một** cách: máy của bạn cùng nhóm, **GitHub Codespaces** (tab **Chuẩn bị máy**, [mục 5](../../../docs/setup.md#5-máy-yếu-hoặc-không-cài-được)), hoặc giả lập trên chính máy bạn:
 
 ```bash
 docker image rm ghcr.io/ten-ban/my-site:1.1.0 ghcr.io/ten-ban/my-site:latest
@@ -93,10 +93,10 @@ Nhóm thường phát hành thế này: merge vào `main`, CI build và push `1.
 
 | Lỗi | Cách sửa |
 | --- | --- |
-| `denied` / `unauthorized` khi pull | Package còn private: đổi sang public (bài trước, mục 6) |
+| `denied` / `unauthorized` khi pull | Package còn private: đổi sang public ([bài trước, mục 6](01-push-to-ghcr.md#6-xem-và-đổi-visibility)) |
 | `manifest unknown` / `not found` | Sai tag, hoặc chưa push tag đó: xem tab Packages trên GitHub |
-| `no matching manifest for linux/amd64` | Image build trên Mac chip Apple: người push build lại với `--platform linux/amd64` (hộp ở mục 3) |
-| Lỗi khác, hoặc chưa hiểu vì sao | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu"). **Che token** trước khi gửi |
+| `no matching manifest for linux/amd64` | Image build trên Mac chip Apple: người push build lại với `--platform linux/amd64` (hộp ở [mục 3](#3-pull-trên-một-máy-khác)) |
+| Lỗi khác, hoặc chưa hiểu vì sao | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#7-hỏi-ở-đâu)). **Che token** trước khi gửi |
 
 ## Tóm tắt
 

@@ -69,7 +69,7 @@ Vì vậy, quy tắc của track: **luôn ghi tag cụ thể cho image nền**, 
 
 | Tag | Dùng khi | Có bị ghi đè không |
 | --- | --- | --- |
-| `1.0.0`, `1.1.0` | Phiên bản phát hành (chương 7 nói kỹ cách đánh số) | **Không bao giờ** ghi đè |
+| `1.0.0`, `1.1.0` | Phiên bản phát hành ([chương 7](../../07-registry/lessons/02-versions-and-pull.md#1-semver-ba-con-số-có-nghĩa) nói kỹ cách đánh số) | **Không bao giờ** ghi đè |
 | `1.30-alpine` | Phiên bản + biến thể (bản trên Alpine) | Có thể được cập nhật bản vá nhỏ |
 | `dev` | Bản đang làm trên máy bạn | Có, liên tục |
 | `latest` | Bản mới nhất, tiện nhưng mơ hồ | Có |
@@ -108,7 +108,7 @@ docker image prune
 | `invalid reference format` | Tên image chỉ dùng chữ thường, số, `-`, `_`, `.` |
 | `image is being used by running container` khi xóa | `docker rm -f` container đó trước |
 | `No such image` | Gõ sai tên hoặc tag; `docker image ls` xem tên đúng |
-| Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#7-hỏi-ở-đâu)) |
 
 ## Tóm tắt
 

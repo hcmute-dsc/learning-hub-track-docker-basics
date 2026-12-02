@@ -15,9 +15,9 @@ terms: [pull, docker run, detached, port, publish, ps, reverse proxy]
 
 # Chạy container đầu tiên và mở cổng
 
-Bài này chạy **nginx** (đọc là "engine-x"), một web server rất phổ biến. Chương 2 sẽ dùng chính image `nginx:1.30-alpine` làm nền để đóng gói trang web của bạn.
+Bài này chạy **nginx** (đọc là "engine-x"), một web server rất phổ biến. [Chương 2](../../02-dockerfile/lessons/01-first-dockerfile.md) sẽ dùng chính image `nginx:1.30-alpine` làm nền để đóng gói trang web của bạn.
 
-Trên Windows, gõ lệnh trong **PowerShell** (tab **Cài đặt** giải thích vì sao không dùng Git Bash).
+Trên Windows, gõ lệnh trong **PowerShell** (tab [**Chuẩn bị máy**](../../../docs/setup.md#1-chuẩn-bị-chung) giải thích vì sao không dùng Git Bash).
 
 ## 1. Tải image về: pull
 
@@ -28,7 +28,7 @@ docker pull nginx:1.30-alpine
 **Đọc hiểu:**
 
 - `pull` = *kéo*: tải image `nginx` tag `1.30-alpine` từ Docker Hub về máy.
-- Output có nhiều dòng `Pull complete`, mỗi dòng là một **layer** (lớp) của image. Chương 2 giải thích layer.
+- Output có nhiều dòng `Pull complete`, mỗi dòng là một **layer** (lớp) của image. [Chương 2](../../02-dockerfile/lessons/02-layers-cache.md) giải thích layer.
 - Kiểm tra image đã về: `docker image ls nginx`.
 
 Bước này không bắt buộc, vì `docker run` tự pull nếu máy chưa có image. Tách ra để bạn thấy hai việc khác nhau: **tải** image và **chạy** container.
@@ -46,7 +46,7 @@ docker run -d --name web -p 8080:80 nginx:1.30-alpine
 | `docker run` | *chạy* | Tạo một container **mới** từ image rồi khởi động nó |
 | `-d` | *detached*, tách ra | Chạy nền, trả lại terminal cho bạn ngay |
 | `--name web` | *tên* | Đặt tên container là `web`. Không đặt thì Docker tự đặt tên ngẫu nhiên kiểu `quirky_turing` |
-| `-p 8080:80` | *publish*, công bố | Nối cổng **8080 trên máy bạn** với cổng **80 trong container** (mục 3) |
+| `-p 8080:80` | *publish*, công bố | Nối cổng **8080 trên máy bạn** với cổng **80 trong container** ([mục 3](#3--p-cổng-là-số-phòng)) |
 | `nginx:1.30-alpine` | | Image dùng để tạo container. **Luôn đứng sau** các cờ |
 
 Kết quả là một chuỗi dài như `9a1abbb8734c…`: ID của container mới.
@@ -93,7 +93,7 @@ CONTAINER ID   IMAGE               COMMAND                  CREATED         STAT
 
 **Đọc hiểu:**
 
-- `ps` = *process status* (trạng thái tiến trình). Nhớ lại bài 1: container là tiến trình.
+- `ps` = *process status* (trạng thái tiến trình). Nhớ lại [bài 1](01-why-docker.md#4-container-không-phải-máy-ảo): container là tiến trình.
 - `STATUS` `Up 2 seconds`: đang chạy được 2 giây.
 - `PORTS` `0.0.0.0:8080->80/tcp`: cổng 8080 của máy bạn chuyển vào cổng 80 của container. Dòng `[::]` là cùng ý đó cho IPv6.
 - `NAMES` `web`: tên bạn đặt bằng `--name`.
@@ -107,9 +107,9 @@ docker run -d --name web2 -p 8081:80 nginx:1.30-alpine
 docker ps
 ```
 
-**Đọc hiểu:** cùng image, container mới tên `web2`, cổng ngoài 8081. Hai container đều nghe cổng 80 **bên trong** mà không đụng nhau, chỉ cần khác cổng **bên ngoài**. Mở <http://localhost:8081>: cũng là trang nginx. Đây là "một công thức, hai món" ở bài 1.
+**Đọc hiểu:** cùng image, container mới tên `web2`, cổng ngoài 8081. Hai container đều nghe cổng 80 **bên trong** mà không đụng nhau, chỉ cần khác cổng **bên ngoài**. Mở <http://localhost:8081>: cũng là trang nginx. Đây là "một công thức, hai món" ở [bài 1](01-why-docker.md#2-ba-khái-niệm-image-container-registry).
 
-Dọn `web2` (bài sau giải thích kỹ), giữ `web` cho bài sau:
+Dọn `web2` ([bài sau](03-container-lifecycle.md) giải thích kỹ), giữ `web` cho bài sau:
 
 ```bash
 docker rm -f web2
@@ -121,7 +121,7 @@ docker rm -f web2
 | --- | --- |
 | Đảo thứ tự `-p 80:8080`: container chạy nhưng trang không mở | Cổng **máy bạn** bên trái, cổng **container** bên phải |
 | Đặt cờ sau tên image: `docker run nginx:1.30-alpine -d`, container báo lỗi rồi thoát | Mọi cờ đứng **trước** tên image |
-| Chạy lại cùng lệnh lần hai, báo trùng tên hoặc trùng cổng | Mỗi `run` tạo container **mới**; container cũ vẫn còn (bài sau) |
+| Chạy lại cùng lệnh lần hai, báo trùng tên hoặc trùng cổng | Mỗi `run` tạo container **mới**; container cũ vẫn còn ([bài sau](03-container-lifecycle.md)) |
 
 ## 7. Ngoài thực tế
 
@@ -134,7 +134,7 @@ Trên máy chủ thật, người ta không mở cổng của từng container r
 | `port is already allocated` | Cổng đang bị dùng: `docker ps` tìm container giữ cổng rồi `docker rm -f <tên>`, hoặc đổi sang `-p 8081:80` |
 | `The container name "/web" is already in use` | `docker rm -f web` rồi chạy lại |
 | `pull access denied` / `Unable to find image` | Gõ sai tên hoặc tag, kiểm tra lại `nginx:1.30-alpine` |
-| Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#7-hỏi-ở-đâu)) |
 
 ## Tóm tắt
 

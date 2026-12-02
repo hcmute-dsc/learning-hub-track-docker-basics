@@ -1,6 +1,6 @@
-Chạy trang web của bạn cùng Umami và Postgres bằng Docker Compose, theo bài "Trang web + Umami + Postgres". Đánh dấu từng mục khi xong.
+Chạy trang web của bạn cùng Umami và Postgres bằng Docker Compose, theo bài [Trang web + Umami + Postgres](../../lessons/02-umami-postgres.md). Đánh dấu từng mục khi xong.
 
-Làm trong repo trang web của bài dự án chương 2 (thư mục có `Dockerfile` và `site/`). **Chưa commit** `compose.yaml` của bài này lên GitHub nếu bạn đã đổi mật khẩu trong đó thành mật khẩu thật; chương 6 sẽ chuyển mật khẩu ra `.env` trước khi commit.
+Làm trong repo trang web của [bài dự án chương 2](../../../02-dockerfile/exercises/dockerize-site/statement.md) (thư mục có `Dockerfile` và `site/`). **Chưa commit** `compose.yaml` của bài này lên GitHub nếu bạn đã đổi mật khẩu trong đó thành mật khẩu thật; chương 6 sẽ chuyển mật khẩu ra `.env` trước khi commit.
 
 ## Tự kiểm tra hiểu bài
 

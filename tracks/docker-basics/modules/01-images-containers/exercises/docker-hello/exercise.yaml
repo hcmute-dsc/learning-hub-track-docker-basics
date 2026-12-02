@@ -8,7 +8,7 @@ estimatedMinutes: 20
 authors: [github:TienNHM]
 spec:
   checklist:
-    - "Đã cài Docker (Docker Desktop, Docker Engine hoặc Codespaces) theo tab Cài đặt"
+    - "Đã cài Docker (Docker Desktop, Docker Engine hoặc Codespaces) theo tab Chuẩn bị máy"
     - "docker run --rm hello-world in ra dòng Hello from Docker!"
     - "Đã gửi ảnh chụp kết quả hello-world vào kênh Discord của track (hoặc nhắn riêng mentor)"
     - "Đã chạy nginx:1.30-alpine với -d --name web -p 8080:80 và mở được http://localhost:8080"

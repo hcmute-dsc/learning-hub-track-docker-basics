@@ -66,7 +66,7 @@ func main() {
 **Đọc hiểu** (không cần nhớ cú pháp Go):
 
 - `go.mod` khai báo tên module `hello` và phiên bản Go cần dùng.
-- `main.go` là một web server nhỏ nghe cổng **8080**: ai gọi tới, nó trả lời một câu kèm **tên user** đang chạy tiến trình (bài sau dùng thông tin này).
+- `main.go` là một web server nhỏ nghe cổng **8080**: ai gọi tới, nó trả lời một câu kèm **tên user** đang chạy tiến trình ([bài sau](02-dockerignore-non-root.md#4-thói-quen-tốt-không-chạy-bằng-root) dùng thông tin này).
 
 ## 3. Cách thứ nhất: một stage
 
@@ -84,9 +84,9 @@ CMD ["/hello"]
 **Đọc hiểu:**
 
 - `FROM golang:1.27-alpine`: image nền có sẵn **bộ công cụ Go** bản 1.27.
-- `WORKDIR /src`, `COPY . .`: vào thư mục `/src`, chép mã nguồn vào (chương 2).
+- `WORKDIR /src`, `COPY . .`: vào thư mục `/src`, chép mã nguồn vào ([chương 2](../../02-dockerfile/lessons/01-first-dockerfile.md)).
 - `RUN go build -o /hello .`: **biên dịch** lúc build; `-o` = *output*, ghi file chương trình ra `/hello`.
-- `CMD ["/hello"]` (*command*, lệnh): lệnh **mặc định chạy khi container khởi động**. `RUN` chạy **lúc build**; `CMD` chạy **lúc container chạy**. Trang nginx ở chương 2 không cần `CMD` vì image nginx đã có sẵn.
+- `CMD ["/hello"]` (*command*, lệnh): lệnh **mặc định chạy khi container khởi động**. `RUN` chạy **lúc build**; `CMD` chạy **lúc container chạy**. Trang nginx ở [chương 2](../../02-dockerfile/lessons/01-first-dockerfile.md) không cần `CMD` vì image nginx đã có sẵn.
 
 Build bằng file này (`-f` = *file*, chọn Dockerfile khác tên mặc định):
 
@@ -123,7 +123,7 @@ CMD ["hello"]
 - `RUN CGO_ENABLED=0 go build …`: biên dịch. `CGO_ENABLED=0` bảo Go tạo file **tự chứa đủ mọi thứ**, chạy được cả trên Alpine trơn.
 - `FROM alpine:3.24`: stage 2 **bắt đầu lại từ đầu** với một image sạch, khoảng 8 MB, không có Go.
 - `COPY --from=build /out/hello /usr/local/bin/hello`: chép **chỉ một file** từ stage `build` sang, không phải từ máy bạn.
-- `RUN adduser ...` và `USER app`: chạy chương trình bằng một user thường, bài sau giải thích.
+- `RUN adduser ...` và `USER app`: chạy chương trình bằng một user thường, [bài sau](02-dockerignore-non-root.md#4-thói-quen-tốt-không-chạy-bằng-root) giải thích.
 - `CMD ["hello"]`: chạy chương trình (nằm trong `/usr/local/bin`, nên gọi tên là đủ).
 
 **Image cuối cùng chỉ gồm những gì của stage cuối.** Toàn bộ stage `build`, với bộ công cụ Go vài trăm MB, bị **bỏ lại** sau khi build xong.
@@ -179,9 +179,9 @@ Xin chào từ Go! Tiến trình đang chạy với user: app
 Đang lắng nghe ở cổng 8080
 ```
 
-**Đọc hiểu:** `-p 8080:8080` vì chương trình Go nghe cổng 8080 bên trong (khác nginx nghe 80). `docker logs` hiện dòng chương trình in lúc khởi động. User là `app`: bài sau giải thích vì sao.
+**Đọc hiểu:** `-p 8080:8080` vì chương trình Go nghe cổng 8080 bên trong (khác nginx nghe 80). `docker logs` hiện dòng chương trình in lúc khởi động. User là `app`: [bài sau](02-dockerignore-non-root.md#4-thói-quen-tốt-không-chạy-bằng-root) giải thích vì sao.
 
-Dọn container, giữ image cho bài sau:
+Dọn container, giữ image cho [bài sau](02-dockerignore-non-root.md):
 
 ```bash
 docker rm -f hello
@@ -208,7 +208,7 @@ Học tiếp ở track [Docker nâng cao](https://learn.hcmute-dsc.io.vn/tracks/
 | `"/out/hello": not found` khi build | So đường dẫn `-o` ở stage 1 với `COPY --from=build` ở stage 2 |
 | `go: go.mod requires go >= …` | Dùng đúng `go 1.27` trong `go.mod` và `golang:1.27-alpine` |
 | `exec /usr/local/bin/hello: no such file or directory` khi chạy | Giữ `CGO_ENABLED=0` ở stage build, build lại |
-| Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#7-hỏi-ở-đâu)) |
 
 ## Tóm tắt
 

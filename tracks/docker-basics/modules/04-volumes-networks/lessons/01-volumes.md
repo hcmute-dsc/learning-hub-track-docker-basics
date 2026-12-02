@@ -15,17 +15,17 @@ terms: [volume, mount, anonymous volume, named volume, bind mount, persist]
 
 # Volume: dữ liệu sống sót khi xóa container
 
-Trang web tĩnh nằm trọn trong image. **Database** thì khác: dữ liệu sinh ra **trong lúc chạy**, và không được mất mỗi lần tạo lại container. Bài này dùng **Postgres** (PostgreSQL), một database phổ biến, qua image `postgres:18-alpine`. Phần cuối bài dùng lại trang web `my-site` của chương 2.
+Trang web tĩnh nằm trọn trong image. **Database** thì khác: dữ liệu sinh ra **trong lúc chạy**, và không được mất mỗi lần tạo lại container. Bài này dùng **Postgres** (PostgreSQL), một database phổ biến, qua image `postgres:18-alpine`. Phần cuối bài dùng lại trang web `my-site` của [chương 2](../../02-dockerfile/lessons/01-first-dockerfile.md).
 
 ## 1. Thử: không có volume
 
-Nhớ lại chương 2: file container tạo ra nằm ở **lớp ghi** riêng, mất khi `docker rm`. Thử với Postgres:
+Nhớ lại [chương 2](../../02-dockerfile/lessons/02-layers-cache.md#1-image-là-một-chồng-layer): file container tạo ra nằm ở **lớp ghi** riêng, mất khi `docker rm`. Thử với Postgres:
 
 ```bash
 docker run -d --name db -e POSTGRES_PASSWORD=matkhau postgres:18-alpine
 ```
 
-**Đọc hiểu:** image `postgres` **bắt buộc** có biến môi trường `POSTGRES_PASSWORD` (chương 1, `-e`): mật khẩu của tài khoản quản trị `postgres`. Không có `-p` vì ta chỉ làm việc qua `docker exec`.
+**Đọc hiểu:** image `postgres` **bắt buộc** có biến môi trường `POSTGRES_PASSWORD` ([chương 1](../../01-images-containers/lessons/03-container-lifecycle.md#4-biến-môi-trường--e), `-e`): mật khẩu của tài khoản quản trị `postgres`. Không có `-p` vì ta chỉ làm việc qua `docker exec`.
 
 Chờ khoảng 5 giây cho Postgres khởi động, rồi tạo bảng và thêm một dòng:
 
@@ -99,15 +99,15 @@ docker exec db psql -U postgres -c "SELECT * FROM notes;"
 
 **Còn nguyên.** Container `db` thứ hai là container mới hoàn toàn, nhưng nó cắm lại đúng ổ `pgdata`.
 
-Xem các volume bằng `docker volume ls`. `docker volume rm pgdata` xóa **vĩnh viễn** (chưa làm bây giờ, bài sau dùng tiếp).
+Xem các volume bằng `docker volume ls`. `docker volume rm pgdata` xóa **vĩnh viễn** (chưa làm bây giờ, [bài sau](02-networks.md) dùng tiếp).
 
-**Một điều hay gây lỗi:** Postgres chỉ đặt mật khẩu **lần đầu** nó khởi tạo một volume trống. Đổi `POSTGRES_PASSWORD` mà dùng lại volume cũ thì mật khẩu **vẫn là mật khẩu cũ**. Chương 6 gặp lại lỗi này.
+**Một điều hay gây lỗi:** Postgres chỉ đặt mật khẩu **lần đầu** nó khởi tạo một volume trống. Đổi `POSTGRES_PASSWORD` mà dùng lại volume cũ thì mật khẩu **vẫn là mật khẩu cũ**. [Chương 6](../../06-compose-in-practice/lessons/01-env-files.md#5-bắt-đầu-lại-sạch-sẽ) gặp lại lỗi này.
 
 ## 4. Bind mount: sửa trang web, thấy ngay
 
-Ở chương 2, mỗi lần sửa trang web phải build lại image. Khi đang sửa liên tục, có cách nhanh hơn: `-v` nhận **đường dẫn trên máy bạn** thay cho tên volume. Kiểu này gọi là **bind mount** (*bind* = buộc vào): thư mục trên máy bạn được buộc thẳng vào container, hai bên thấy cùng một file.
+Ở [chương 2](../../02-dockerfile/lessons/01-first-dockerfile.md#6-sửa-trang-thì-build-lại), mỗi lần sửa trang web phải build lại image. Khi đang sửa liên tục, có cách nhanh hơn: `-v` nhận **đường dẫn trên máy bạn** thay cho tên volume. Kiểu này gọi là **bind mount** (*bind* = buộc vào): thư mục trên máy bạn được buộc thẳng vào container, hai bên thấy cùng một file.
 
-Mở terminal trong thư mục `my-site` của chương 2 (nơi có thư mục `site/`), rồi chạy:
+Mở terminal trong thư mục `my-site` của [chương 2](../../02-dockerfile/lessons/01-first-dockerfile.md) (nơi có thư mục `site/`), rồi chạy:
 
 ```bash
 docker run -d --name live -p 8082:80 -v ./site:/usr/share/nginx/html nginx:1.30-alpine
@@ -153,7 +153,7 @@ Khi nào dùng gì:
 | `Database is uninitialized and superuser password is not specified` | Thêm `-e POSTGRES_PASSWORD=…` vào lệnh `run` |
 | `relation "notes" does not exist` dù đã có volume | Kiểm tra thư mục `/var/lib/postgresql` và tên `pgdata` trong cả hai lệnh `run` |
 | Trang ở cổng 8082 báo `403 Forbidden` | Terminal không đứng trong thư mục `my-site`, nên `./site` không có `index.html`. `cd` đúng chỗ rồi chạy lại |
-| Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Cài đặt** → "Hỏi ở đâu") |
+| Lỗi khác, hoặc chưa hiểu | Nhắn mentor, công khai hay **nhắn riêng** đều được (tab **Chuẩn bị máy** → [Hỏi ở đâu](../../../docs/setup.md#7-hỏi-ở-đâu)) |
 
 ## Tóm tắt
 
@@ -162,4 +162,4 @@ Khi nào dùng gì:
 - Bind mount `-v ./thư-mục:/thư-mục` gắn thư mục trên máy bạn: sửa file thấy ngay, không cần build lại.
 - Mật khẩu Postgres chỉ được đặt lần đầu khởi tạo volume.
 
-Chưa dọn vội: bài sau dùng tiếp container `db` và volume `pgdata`.
+Chưa dọn vội: [bài sau](02-networks.md) dùng tiếp container `db` và volume `pgdata`.
