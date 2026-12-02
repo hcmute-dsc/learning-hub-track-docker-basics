@@ -4,7 +4,7 @@ title: "Thực hành: làm image nhỏ và sạch"
 type: self_check
 difficulty: medium
 lesson: dockerignore-non-root
-estimatedMinutes: 15
+estimatedMinutes: 25
 prerequisites:
   - docker-basics/dockerfile/dockerize-site
 authors: [github:TienNHM]

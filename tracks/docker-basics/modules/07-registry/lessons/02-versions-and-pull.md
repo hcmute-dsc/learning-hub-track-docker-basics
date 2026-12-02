@@ -2,7 +2,7 @@
 uid: 784aa146-b0f5-427d-b197-8874c5be21ce
 slug: versions-and-pull
 title: "Phiên bản, digest và pull trên máy khác"
-estimatedMinutes: 8
+estimatedMinutes: 20
 objectives:
   - "Đánh số phiên bản theo semver và biết khi nào tăng số nào"
   - "Push nhiều tag cho một bản phát hành và hiểu vì sao latest không đủ"

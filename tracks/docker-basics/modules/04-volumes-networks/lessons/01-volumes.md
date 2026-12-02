@@ -2,7 +2,7 @@
 uid: 2e831257-9a9c-41ae-a4d6-8d80624240f2
 slug: volumes
 title: "Volume: dữ liệu sống sót khi xóa container"
-estimatedMinutes: 15
+estimatedMinutes: 30
 objectives:
   - "Giải thích vì sao dữ liệu trong container mất khi xóa container"
   - "Chạy Postgres với named volume và kiểm tra dữ liệu còn sau khi tạo lại container"

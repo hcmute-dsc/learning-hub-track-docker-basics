@@ -2,7 +2,7 @@
 uid: 2d534e78-f7d2-4cf0-acf0-4a21f1716110
 slug: layers-cache
 title: "Layer và cache: vì sao build lần hai nhanh"
-estimatedMinutes: 10
+estimatedMinutes: 20
 objectives:
   - "Giải thích image là một chồng layer chỉ đọc, và container thêm một lớp ghi ở trên"
   - "Đọc output build để biết bước nào dùng cache"

@@ -4,7 +4,7 @@ title: "Kiểm tra: registry, token, phiên bản"
 type: quiz
 difficulty: easy
 lesson: versions-and-pull
-estimatedMinutes: 8
+estimatedMinutes: 10
 authors: [github:TienNHM]
 spec:
   passScore: 0.75

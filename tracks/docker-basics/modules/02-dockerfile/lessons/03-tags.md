@@ -2,7 +2,7 @@
 uid: 03553b4e-7367-4bb8-b439-aae2ca124fdf
 slug: tags
 title: "Tag: đặt tên phiên bản cho image"
-estimatedMinutes: 8
+estimatedMinutes: 20
 objectives:
   - "Giải thích tag là nhãn trỏ vào một image, không phải một bản sao"
   - "Gắn tag phiên bản bằng docker build -t và docker tag"

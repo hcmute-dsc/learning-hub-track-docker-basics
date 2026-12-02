@@ -2,7 +2,7 @@
 uid: a8ceaf61-8be5-4b0b-8c2d-5bcaac26a0c1
 slug: first-container
 title: "Chạy container đầu tiên và mở cổng"
-estimatedMinutes: 12
+estimatedMinutes: 20
 objectives:
   - "Tải image bằng docker pull và chạy container nền bằng docker run -d"
   - "Hiểu -p nối cổng máy bạn với cổng trong container như thế nào"

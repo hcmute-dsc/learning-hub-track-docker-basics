@@ -4,7 +4,7 @@ title: "Thực hành: volume và network trên máy"
 type: self_check
 difficulty: easy
 lesson: networks
-estimatedMinutes: 15
+estimatedMinutes: 25
 authors: [github:TienNHM]
 spec:
   checklist:

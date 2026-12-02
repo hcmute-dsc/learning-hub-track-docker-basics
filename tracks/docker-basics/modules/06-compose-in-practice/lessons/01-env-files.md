@@ -2,7 +2,7 @@
 uid: 7fa4e6bc-6034-466d-924a-91c049220801
 slug: env-files
 title: "Mật khẩu ra .env, ngoài Git"
-estimatedMinutes: 12
+estimatedMinutes: 20
 objectives:
   - "Chuyển mật khẩu từ compose.yaml ra file .env và không commit nó"
   - "Phân biệt ${BIEN} trong compose.yaml với env_file"

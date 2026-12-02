@@ -2,7 +2,7 @@
 uid: 6569d1a5-5dd1-4c0c-9380-d58fe298efef
 slug: healthcheck
 title: "Healthcheck: chờ đúng lúc database sẵn sàng"
-estimatedMinutes: 12
+estimatedMinutes: 20
 objectives:
   - "Phân biệt container đang chạy và ứng dụng sẵn sàng"
   - "Viết healthcheck cho web, Umami và Postgres"

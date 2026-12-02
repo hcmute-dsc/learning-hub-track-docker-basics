@@ -4,7 +4,7 @@ title: "Cài Docker và chạy container đầu tiên"
 type: self_check
 difficulty: easy
 lesson: first-container
-estimatedMinutes: 15
+estimatedMinutes: 20
 authors: [github:TienNHM]
 spec:
   checklist:

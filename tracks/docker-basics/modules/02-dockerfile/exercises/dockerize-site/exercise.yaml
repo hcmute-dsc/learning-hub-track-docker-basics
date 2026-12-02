@@ -4,7 +4,7 @@ title: "Đóng gói trang web của bạn bằng Docker"
 type: project
 difficulty: medium
 lesson: tags
-estimatedMinutes: 30
+estimatedMinutes: 45
 requiresReview: true
 prerequisites:
   - docker-basics/images-containers/docker-hello

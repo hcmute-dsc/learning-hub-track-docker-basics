@@ -2,7 +2,7 @@
 uid: 872e979c-8194-40c4-81d9-8f35a05269fd
 slug: why-docker
 title: "Docker để làm gì? Image, container và máy ảo"
-estimatedMinutes: 10
+estimatedMinutes: 15
 objectives:
   - "Kể được vấn đề \"máy mình chạy được mà\" và cách Docker giải quyết nó"
   - "Phân biệt image, container và registry bằng ví dụ đời thường"

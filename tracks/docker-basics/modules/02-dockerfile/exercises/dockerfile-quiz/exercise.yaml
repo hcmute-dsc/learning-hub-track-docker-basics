@@ -4,7 +4,7 @@ title: "Kiểm tra: Dockerfile, layer, cache, tag"
 type: quiz
 difficulty: easy
 lesson: tags
-estimatedMinutes: 8
+estimatedMinutes: 10
 authors: [github:TienNHM]
 spec:
   passScore: 0.75

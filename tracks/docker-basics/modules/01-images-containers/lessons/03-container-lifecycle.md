@@ -2,7 +2,7 @@
 uid: 3fd124ad-e9d7-49c4-88fe-312aed33a7a8
 slug: container-lifecycle
 title: "Vòng đời container: xem log, vào trong, dừng, xóa"
-estimatedMinutes: 12
+estimatedMinutes: 35
 objectives:
   - "Vẽ lại vòng đời container và nói lệnh nào chuyển trạng thái nào"
   - "Dùng logs, exec, stop, start, rm để quản lý container"
@@ -104,7 +104,7 @@ Muốn xem **mọi thông tin** Docker biết về container (trạng thái, c�
 Nhiều image đọc cấu hình từ **biến môi trường** (*environment variable*): các cặp `TÊN=giá trị` đưa vào tiến trình lúc chạy. Image không đổi, chỉ cấu hình đổi. Ví dụ Postgres đọc mật khẩu từ `POSTGRES_PASSWORD` (chương 4).
 
 ```bash
-docker run --rm -e TEN=An alpine:3.22 sh -c 'echo Xin chao $TEN'
+docker run --rm -e TEN=An alpine:3.24 sh -c 'echo Xin chao $TEN'
 ```
 
 ```text
@@ -114,7 +114,7 @@ Xin chao An
 **Đọc hiểu:**
 
 - `-e TEN=An`: đặt biến môi trường `TEN` có giá trị `An` bên trong container.
-- `alpine:3.22`: image Linux tối giản. Mọi thứ **sau** tên image là lệnh chạy trong container.
+- `alpine:3.24`: image Linux tối giản. Mọi thứ **sau** tên image là lệnh chạy trong container.
 - `sh -c '...'`: nhờ shell chạy câu lệnh trong dấu nháy. `$TEN` được thay bằng `An` **bên trong** container.
 - Không viết nháy kép bên trong nháy đơn: Windows PowerShell 5.1 làm rơi nháy kép khi gửi cho chương trình khác.
 
@@ -150,7 +150,7 @@ hoặc gộp: `docker rm -f web`.
 
 **Đọc hiểu:** `rm` = *remove*, xóa container. `-f` = *force*, ép: dừng rồi xóa luôn. Xóa container là xóa luôn mọi file được tạo **bên trong** nó. Chương 4 học cách giữ dữ liệu bằng volume.
 
-Xóa image không dùng nữa: `docker image rm alpine:3.22`. Image còn container dùng (kể cả container đã dừng) thì phải xóa container trước.
+Xóa image không dùng nữa: `docker image rm alpine:3.24`. Image còn container dùng (kể cả container đã dừng) thì phải xóa container trước.
 
 ## 6. Sai lầm thường gặp
 

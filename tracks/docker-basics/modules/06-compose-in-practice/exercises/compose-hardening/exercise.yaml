@@ -4,7 +4,7 @@ title: "Stack Compose chạy được trên máy người khác"
 type: project
 difficulty: medium
 lesson: compose-debugging
-estimatedMinutes: 30
+estimatedMinutes: 60
 requiresReview: true
 prerequisites:
   - docker-basics/dockerfile/dockerize-site

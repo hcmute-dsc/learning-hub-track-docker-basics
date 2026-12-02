@@ -4,7 +4,7 @@ title: "Đóng gói một ứng dụng nhiều service"
 type: project
 difficulty: hard
 lesson: project-guide
-estimatedMinutes: 60
+estimatedMinutes: 150
 requiresReview: true
 prerequisites:
   - docker-basics/compose-in-practice/compose-hardening

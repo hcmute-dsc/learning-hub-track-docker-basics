@@ -2,7 +2,7 @@
 uid: a3c07b46-4c6f-4cf7-80ca-d4062cb60ea8
 slug: compose-debugging
 title: "Gỡ lỗi Compose: trùng cổng, sai biến, crash loop"
-estimatedMinutes: 15
+estimatedMinutes: 20
 objectives:
   - "Làm theo một quy trình 4 bước để tìm nguyên nhân khi stack không chạy"
   - "Nhận ra và sửa: trùng cổng, thiếu hoặc sai biến môi trường, crash loop do sai mật khẩu"
