@@ -138,6 +138,30 @@ docker exec web-env grep "listen\|server_name" /etc/nginx/conf.d/default.conf
 docker rm -f web-env
 ```
 
+**Nhiều biến cùng lúc:** mỗi `-e` đặt một biến, có thể viết nhiều `-e` trong cùng một lệnh. Ví dụ Postgres đọc cả tên người dùng, mật khẩu và tên database từ biến môi trường:
+
+```bash
+docker run -d --name db-env -e POSTGRES_USER=lop -e POSTGRES_PASSWORD=matkhau-demo -e POSTGRES_DB=thuvien postgres:16
+docker exec db-env psql -U lop -d thuvien -c "SELECT current_database();"
+```
+
+Chờ vài giây để Postgres khởi tạo xong, rồi kết quả hiện:
+
+```text
+ current_database
+------------------
+ thuvien
+(1 row)
+```
+
+**Đọc hiểu:** `POSTGRES_PASSWORD` là bắt buộc: thiếu nó, container Postgres thoát ngay. Mật khẩu trong bài chỉ để học; khi làm thật, không ghi mật khẩu thẳng trong lệnh (xem [chương 4](../../04-volumes-networks/lessons/01-volumes.md)).
+
+Dọn cả hai container:
+
+```bash
+docker rm -f web-env db-env
+```
+
 ## 5. Dừng, chạy lại, xóa
 
 Đi lại đúng sơ đồ ở [mục 1](#1-vòng-đời-container):
