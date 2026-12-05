@@ -120,6 +120,24 @@ Xin chao An
 
 Đổi `-e TEN=Binh` và chạy lại: kết quả đổi, image vẫn là một.
 
+**Ví dụ thật: nginx đọc biến khi khởi động.** Image `nginx` có sẵn một file mẫu `default.conf.template`. Khi container chạy, nginx thay `${NGINX_HOST}` và `${NGINX_PORT}` bằng giá trị biến môi trường rồi ghi ra file cấu hình thật:
+
+```bash
+docker run -d --name web-env -e NGINX_HOST=lop.local -e NGINX_PORT=8080 nginx:1.27
+docker exec web-env grep "listen\|server_name" /etc/nginx/conf.d/default.conf
+```
+
+```text
+    listen 8080;
+    server_name lop.local;
+```
+
+Đọc hiểu: image nginx không đổi. Chỉ có biến `NGINX_HOST` và `NGINX_PORT` đổi, nên cùng một image chạy được với nhiều cấu hình. Dọn lại:
+
+```bash
+docker rm -f web-env
+```
+
 ## 5. Dừng, chạy lại, xóa
 
 Đi lại đúng sơ đồ ở [mục 1](#1-vòng-đời-container):
